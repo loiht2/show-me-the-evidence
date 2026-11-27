@@ -1,0 +1,844 @@
+{
+ "case_id": "re2-ob-0077",
+ "method": "b2",
+ "model": "hosted_vllm/qwen3-8b",
+ "prompt_version": "react-v1",
+ "settings": {
+  "max_tool_chars": 2500,
+  "tool_budget": 10
+ },
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "checkoutservice",
+    "fault_type": "delay",
+    "citations": [
+     {
+      "evidence_id": "E1",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_cpu",
+      "direction": "up",
+      "timestamp": 1705656313
+     },
+     {
+      "evidence_id": "E2",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_mem",
+      "direction": "up",
+      "timestamp": 1705656313
+     },
+     {
+      "evidence_id": "E3",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_latency",
+      "direction": "up",
+      "timestamp": 1705656313
+     },
+     {
+      "evidence_id": "E17",
+      "component": "checkoutservice",
+      "signal": "hipstershop.PaymentService/Charge",
+      "direction": "up",
+      "timestamp": 1705656313
+     }
+    ],
+    "rationale": "The checkoutservice shows significant increases in CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation, indicating a delay fault."
+   }
+  ],
+  "summary": "The checkoutservice is the root-cause service with a delay fault. It shows increased CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "checkoutservice",
+     "fault_type": "delay",
+     "citations": [
+      {
+       "evidence_id": "E1",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_cpu",
+       "direction": "up",
+       "timestamp": 1705656313
+      },
+      {
+       "evidence_id": "E2",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_mem",
+       "direction": "up",
+       "timestamp": 1705656313
+      },
+      {
+       "evidence_id": "E3",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_latency",
+       "direction": "up",
+       "timestamp": 1705656313
+      },
+      {
+       "evidence_id": "E17",
+       "component": "checkoutservice",
+       "signal": "hipstershop.PaymentService/Charge",
+       "direction": "up",
+       "timestamp": 1705656313
+      }
+     ],
+     "rationale": "The checkoutservice shows significant increases in CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation, indicating a delay fault."
+    }
+   ],
+   "summary": "The checkoutservice is the root-cause service with a delay fault. It shows increased CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 1279.2546526928666,
+   "after": 2823.5787322545625,
+   "direction": "up",
+   "detail": {
+    "score": 24493.213
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_cpu",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.4041778655759965,
+   "after": 6.019654505486709,
+   "direction": "up",
+   "detail": {
+    "score": 207.105
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.22998543180256784,
+   "after": 0.34361112185733883,
+   "direction": "up",
+   "detail": {
+    "score": 54.975
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 10117358.933333334,
+   "after": 19016000.85333333,
+   "direction": "up",
+   "detail": {
+    "score": 43.281
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 41960372.906666666,
+   "after": 42373509.12,
+   "direction": "flat",
+   "detail": {
+    "score": 6.811
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 43072013.653333336,
+   "after": 43106501.97333334,
+   "direction": "flat",
+   "detail": {
+    "score": 6.333
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_diskio",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 62401.8140924826,
+   "after": 70380.59219962651,
+   "direction": "up",
+   "detail": {
+    "score": 5.699
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 31241953.28,
+   "after": 34112027.306666665,
+   "direction": "flat",
+   "detail": {
+    "score": 3.509
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.19873852024907562,
+   "after": 0.20540450689745693,
+   "direction": "flat",
+   "detail": {
+    "score": 3.501
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 9575205.546666667,
+   "after": 9884931.413333334,
+   "direction": "flat",
+   "detail": {
+    "score": 3.482
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_cpu",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 2.2356645421082493,
+   "after": 2.359073688304292,
+   "direction": "flat",
+   "detail": {
+    "score": 3.37
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_cpu",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.4041778655759965,
+   "after": 6.019654505486709,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E13",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_mem",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 10117358.933333334,
+   "after": 19016000.85333333,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E14",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_socket",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 9.0,
+   "after": 21.936666666666667,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E15",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_workload",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.9372566666666667,
+   "after": 0.8453899999999999,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E16",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.22998543180256784,
+   "after": 0.34361112185733883,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.PaymentService/Charge",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 8.1309,
+   "after": 60.20280000000014,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 187.66830000000002,
+   "after": 347.53880000000015,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/EmptyCart",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 4.7947999999999995,
+   "after": 7.0702,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 5.1316,
+   "after": 6.3928,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 4.2878,
+   "after": 5.0886000000000005,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 3.1454,
+   "after": 3.5855,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 65.7942,
+   "after": 73.2364,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/GetQuote",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 4.6737,
+   "after": 5.169600000000004,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"USD\"",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 5.8,
+   "after": 5.4,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"CAD\"",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 7.7,
+   "after": 7.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"JPY\"",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 6.7,
+   "after": 5.7,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E28",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"EUR\"",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 8.0,
+   "after": 6.6,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E29",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "order confirmation email sent to \"someone@example.com\"",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 28.2,
+   "after": 24.9,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E30",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "payment went through (transaction_id: <id>)",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 28.2,
+   "after": 24.9,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E31",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "paymentservice",
+   "signal": "grpc.hipstershop.PaymentService/Charge",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.6082000000000001,
+   "after": 0.5714000000000005,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E32",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "paymentservice",
+   "signal": "grpc.grpc.health.v1.Health/Check",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.13910000000000003,
+   "after": 0.11930000000000002,
+   "direction": "down",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E33",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/GetSupportedCurrencies",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.223,
+   "after": 0.221,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E34",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/Convert",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.2,
+   "after": 0.196,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E35",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.grpc.health.v1.Health/Check",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.0801,
+   "after": 0.06840000000000004,
+   "direction": "down",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E36",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.016,
+   "after": 0.01910000000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E37",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 10.902300000000004,
+   "after": 12.531400000000003,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E38",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.019,
+   "after": 0.019,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E39",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.02,
+   "after": 0.02,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E40",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.061,
+   "after": 0.057,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E41",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705655713,
+   "t_end": 1705656913,
+   "before": 0.4298,
+   "after": 0.39060000000000006,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 0.66,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 15
+   }
+  },
+  {
+   "t": 1.48,
+   "tool": "query_metrics",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 2.26,
+   "tool": "get_traces",
+   "args": {
+    "service": "checkoutservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 7.05,
+   "tool": "get_logs",
+   "args": {
+    "service": "checkoutservice",
+    "start": 1705655713,
+    "end": 1705656913,
+    "limit": 10
+   }
+  },
+  {
+   "t": 9.82,
+   "tool": "get_traces",
+   "args": {
+    "service": "paymentservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 10.97,
+   "tool": "get_traces",
+   "args": {
+    "service": "currencyservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 12.13,
+   "tool": "get_traces",
+   "args": {
+    "service": "redis",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 12.96,
+   "tool": "get_traces",
+   "args": {
+    "service": "productcatalogservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 14.43,
+   "tool": "get_traces",
+   "args": {
+    "service": "cartservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 15.25,
+   "tool": "get_traces",
+   "args": {
+    "service": "emailservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 16.32,
+   "tool": "get_traces",
+   "args": {
+    "service": "shippingservice",
+    "top_k": 8
+   }
+  },
+  {
+   "t": 23.4,
+   "tool": "set_model_response",
+   "args": {
+    "status": "diagnosed",
+    "candidates": [
+     {
+      "component": "checkoutservice",
+      "fault_type": "delay",
+      "citations": [
+       {
+        "evidence_id": "E1",
+        "component": "checkoutservice",
+        "signal": "checkoutservice_cpu",
+        "direction": "up",
+        "timestamp": 1705656313
+       },
+       {
+        "evidence_id": "E2",
+        "component": "checkoutservice",
+        "signal": "checkoutservice_mem",
+        "direction": "up",
+        "timestamp": 1705656313
+       },
+       {
+        "evidence_id": "E3",
+        "component": "checkoutservice",
+        "signal": "checkoutservice_latency",
+        "direction": "up",
+        "timestamp": 1705656313
+       },
+       {
+        "evidence_id": "E17",
+        "component": "checkoutservice",
+        "signal": "hipstershop.PaymentService/Charge",
+        "direction": "up",
+        "timestamp": 1705656313
+       }
+      ],
+      "rationale": "The checkoutservice shows significant increases in CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation, indicating a delay fault."
+     }
+    ],
+    "summary": "The checkoutservice is the root-cause service with a delay fault. It shows increased CPU, memory, and latency, along with increased latency in the PaymentService/Charge operation."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 63440,
+  "output_tokens": 648,
+  "llm_calls": 12,
+  "tool_calls": 11,
+  "wall_s": 23.41
+ },
+ "error": null
+}

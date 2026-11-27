@@ -1,0 +1,13 @@
+example_id,exists,in_window,component,direction,labeller,notes
+X01,P,F,P,P,HTL (author),
+X02,F,P,P,P,HTL (author),
+X03,F,F,F,F,HTL (author),
+X04,P,P,F,P,HTL (author),
+X05,P,P,P,P,HTL (author),
+X06,P,P,P,P,HTL (author),
+X07,P,P,P,F,HTL (author),
+X08,P,P,P,F,HTL (author),
+X09,P,P,P,P,HTL (author),
+X10,P,P,F,P,HTL (author),
+X11,P,P,F,P,HTL (author),
+X12,P,P,P,F,HTL (author),

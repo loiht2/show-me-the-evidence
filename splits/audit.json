@@ -1,0 +1,23 @@
+{
+  "n_cases": 90,
+  "dev": 30,
+  "test": 60,
+  "test_sha256": "cb939dba6c9722a85a689fb58442ac37990a319d3e10363a3fdcdb8e8a977e78",
+  "leak_hits": {},
+  "file_name_leaks": [],
+  "dev_per_fault": {
+    "cpu": 5,
+    "delay": 5,
+    "disk": 5,
+    "loss": 5,
+    "mem": 5,
+    "socket": 5
+  },
+  "dev_per_service": {
+    "checkoutservice": 6,
+    "currencyservice": 6,
+    "emailservice": 6,
+    "productcatalogservice": 6,
+    "recommendationservice": 6
+  }
+}

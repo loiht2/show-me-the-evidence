@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/evrca/__init__.py
+src/evrca/config.py
+src/evrca.egg-info/PKG-INFO
+src/evrca.egg-info/SOURCES.txt
+src/evrca.egg-info/dependency_links.txt
+src/evrca.egg-info/requires.txt
+src/evrca.egg-info/top_level.txt

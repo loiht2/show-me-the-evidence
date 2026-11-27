@@ -1,0 +1,11 @@
+{
+  "examples": 12,
+  "decisions": 48,
+  "disagreements": [],
+  "agreement_by_test": {
+    "exists": 1.0,
+    "in_window": 1.0,
+    "component": 1.0,
+    "direction": 1.0
+  }
+}

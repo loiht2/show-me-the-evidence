@@ -1,0 +1,3 @@
+{"case_id": "re2-ob-0039", "ranks": ["checkoutservice", "redis"], "model": "hosted_vllm/qwen3-8b"}
+{"case_id": "re2-ob-0055", "ranks": ["productcatalogservice", "recommendationservice", "checkoutservice"], "model": "hosted_vllm/qwen3-8b"}
+{"case_id": "re2-ob-0082", "ranks": ["emailservice", "checkoutservice"], "model": "hosted_vllm/qwen3-8b"}
