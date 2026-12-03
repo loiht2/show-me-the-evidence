@@ -8,7 +8,7 @@ def test_edges_from_env_vars():
     assert ("frontend", "checkoutservice") in EDGES
     assert ("checkoutservice", "emailservice") in EDGES
     assert ("recommendationservice", "productcatalogservice") in EDGES
-    assert ("cartservice", "redis-cart") in EDGES
+    assert ("cartservice", "redis") in EDGES   # redis-cart is normalised to the metric name
     assert ("emailservice", "checkoutservice") not in EDGES
 
 

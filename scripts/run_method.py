@@ -19,7 +19,7 @@ def write_predictions(out_dir: Path) -> None:
         rec = json.loads(p.read_text())
         if rec.get("error") and rec["error"]["kind"] in ("api", "bug"):
             continue
-        if rec["method"] == "baro":
+        if rec["method"] in ("baro", "mmbaro"):
             ranks = rec["ranks"]
         else:
             r = rec.get("report") or {}
@@ -31,7 +31,7 @@ def write_predictions(out_dir: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--method", choices=["baro", "b2", "react_checker"], required=True)
+    ap.add_argument("--method", choices=["baro", "mmbaro", "b2", "b2_cite", "react_checker", "full"], required=True)
     ap.add_argument("--model", default="gemini-3.1-flash-lite")
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--cases", nargs="*")
@@ -41,7 +41,7 @@ def main() -> None:
     if args.split == "test" and not (SPLITS_DIR / "FROZEN").exists():
         raise SystemExit("the test split stays sealed until the code freeze (splits/FROZEN is missing)")
     ids = args.cases or (SPLITS_DIR / f"{args.split}.txt").read_text().split()
-    tag = "baro" if args.method == "baro" else args.model.replace("/", "_")
+    tag = args.method if args.method in ("baro", "mmbaro") else args.model.replace("/", "_")
     out_dir = RUNS_DIR / args.method / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     for cid in ids:
@@ -51,9 +51,9 @@ def main() -> None:
             redo = args.retry_errors and old.get("error") and old["error"]["kind"] in ("api", "bug")
             if not redo:
                 continue
-        if args.method == "baro":
-            from evrca.baro import baro_case
-            rec = baro_case(TASKS_DIR / "cases" / cid)
+        if args.method in ("baro", "mmbaro"):
+            from evrca import baro
+            rec = getattr(baro, f"{args.method}_case")(TASKS_DIR / "cases" / cid)
         else:
             from evrca.runner import run_case
             rec = asyncio.run(run_case(TASKS_DIR / "cases" / cid, args.model, method=args.method,

@@ -26,3 +26,14 @@ class RootCauseReport(BaseModel):
     candidates: list[Candidate] = Field(default_factory=list,
                                         description="Up to three candidates, most likely first.")
     summary: str = Field(default="", description="Two sentences for the on-call engineer.")
+
+
+class StrictCandidate(Candidate):
+    citations: list[Citation] = Field(min_length=1,
+                                      description="One to four evidence items about THIS component; at least one is required.")
+
+
+class StrictReport(RootCauseReport):
+    """B2-cite: the same answer, but every candidate must cite at least one item."""
+    candidates: list[StrictCandidate] = Field(default_factory=list,
+                                              description="Up to three candidates, most likely first.")

@@ -1,13 +1,16 @@
 """Run one ReAct method on one incident and keep everything needed to score it.
 
 method "b2"            plain ReAct
+method "b2_cite"       plain ReAct whose prompt and schema require citations (fair B2); no checker
 method "react_checker" ablation: the checker runs in the loop; one retry with its
                        feedback, then the fail-safe answer "insufficient evidence"
+method "full"          graph (get_neighbors over the env-var call graph) + the same checker loop
 Errors: "api"/"bug" are never scored as diagnoses (re-run them); "limit" (the
 agent ran out of model calls) and "format" (its final answer did not parse) are
 the model's own failures and are scored as abstentions.
 """
 import time
+from dataclasses import dataclass
 
 from google.adk.agents.run_config import RunConfig
 from google.adk.runners import InMemoryRunner
@@ -18,13 +21,30 @@ from evrca.checker import check_report, feedback_message
 from evrca.config import MAX_TOOL_CHARS, TOOL_BUDGET
 from evrca.evidence import EvidenceLog
 from evrca.models import make_model
-from evrca.prompt import PROMPT_VERSION, case_brief
+from evrca.prompt import INSTRUCTION, INSTRUCTION_CITE, INSTRUCTION_GRAPH, case_brief
 from evrca.runner_parse import parse_report
-from evrca.schema import RootCauseReport
+from evrca.schema import RootCauseReport, StrictReport
 from evrca.snapshot import Snapshot
 from evrca.tools import build_tools
 
 APP, USER = "evrca", "eval"
+
+
+@dataclass(frozen=True)
+class Method:
+    instruction: str
+    schema: type
+    graph: bool
+    checker: bool
+    prompt_version: str
+
+
+METHODS = {
+    "b2": Method(INSTRUCTION, RootCauseReport, graph=False, checker=False, prompt_version="react-v1"),
+    "b2_cite": Method(INSTRUCTION_CITE, StrictReport, graph=False, checker=False, prompt_version="react-v1-cite"),
+    "react_checker": Method(INSTRUCTION, RootCauseReport, graph=False, checker=True, prompt_version="react-v1"),
+    "full": Method(INSTRUCTION_GRAPH, RootCauseReport, graph=True, checker=True, prompt_version="graph-v1"),
+}
 API_MODULES = ("google.genai", "google.api_core", "httpx", "httpcore", "aiohttp", "litellm", "openai")
 
 
@@ -55,11 +75,13 @@ def _error_kind(e: Exception) -> str:
 
 
 async def run_case(case_dir, model_name: str, method: str = "b2", max_llm_calls: int = 40) -> dict:
+    m = METHODS[method]
     snap, log = Snapshot(case_dir), EvidenceLog()
-    agent = build_react_agent(make_model(model_name), build_tools(snap, log))
+    agent = build_react_agent(make_model(model_name), build_tools(snap, log, graph=m.graph),
+                              name=method, instruction=m.instruction, schema=m.schema)
     runner = InMemoryRunner(agent=agent, app_name=APP)
     session = await runner.session_service.create_session(app_name=APP, user_id=USER)
-    rec = {"case_id": snap.case_id, "method": method, "model": model_name, "prompt_version": PROMPT_VERSION,
+    rec = {"case_id": snap.case_id, "method": method, "model": model_name, "prompt_version": m.prompt_version,
            "settings": {"max_tool_chars": MAX_TOOL_CHARS, "tool_budget": TOOL_BUDGET},
            "model_version": None, "report": None, "attempts": [], "evidence": [], "trajectory": [],
            "usage": {"input_tokens": 0, "output_tokens": 0, "llm_calls": 0, "tool_calls": 0, "wall_s": None},
@@ -68,7 +90,7 @@ async def run_case(case_dir, model_name: str, method: str = "b2", max_llm_calls:
     try:
         report = await _turn(runner, session.id, case_brief(snap), rec, t0, max_llm_calls)
         rec["attempts"].append(report.model_dump() if report else None)
-        if method == "react_checker" and report is not None and report.status == "diagnosed":
+        if m.checker and report is not None and report.status == "diagnosed":
             verdict = check_report(report, log, snap)
             if not verdict.all_passed:
                 report = await _turn(runner, session.id, feedback_message(verdict), rec, t0, max_llm_calls)

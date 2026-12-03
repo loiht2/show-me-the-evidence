@@ -1,7 +1,7 @@
 """The one prompt shared by B2, the ablation and (with a graph addendum) the full agent."""
 from evrca.snapshot import Snapshot
 
-PROMPT_VERSION = "react-v1"
+PROMPT_VERSION = "react-v1"   # B2 and ReAct + checker
 
 INSTRUCTION = """You are an on-call site reliability engineer. You diagnose one incident in a microservice system from saved telemetry. You can only read telemetry; you cannot change anything.
 
@@ -15,6 +15,16 @@ Your task is to find the root-cause service.
 5. Never cite an id that no tool returned, and never change a direction.
 6. If no candidate has supporting evidence, set status to insufficient_evidence and leave candidates empty.
 7. Use at most 15 tool calls, then give your answer."""
+
+
+INSTRUCTION_CITE = INSTRUCTION + """
+8. Every candidate you list must cite at least one evidence item; an answer without citations is invalid."""
+
+GRAPH_ADDENDUM = """
+
+Graph-guided investigation: the incident is felt at the frontend. Use get_neighbors to walk the call graph from the frontend, which comes from the services' configuration. Check each called service's own evidence before going one hop further. A service whose own evidence changed while the services it calls look normal is the likely root cause."""
+
+INSTRUCTION_GRAPH = INSTRUCTION + GRAPH_ADDENDUM
 
 
 def case_brief(snap: Snapshot) -> str:

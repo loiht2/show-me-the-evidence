@@ -10,7 +10,8 @@ import re
 from typing import Callable, Optional
 
 from evrca.components import component_of_metric, normalize_component
-from evrca.config import MAX_TOOL_CHARS, TOOL_BUDGET
+from evrca.config import MANIFEST_PATH, MAX_TOOL_CHARS, TOOL_BUDGET
+from evrca.graph import calls_edges
 from evrca.evidence import EvidenceLog
 from evrca.snapshot import Snapshot
 
@@ -42,7 +43,7 @@ def _safe(fn: Callable) -> Callable:
     return wrapper
 
 
-def build_tools(snap: Snapshot, log: EvidenceLog, max_calls: int = TOOL_BUDGET) -> list[Callable]:
+def build_tools(snap: Snapshot, log: EvidenceLog, max_calls: int = TOOL_BUDGET, graph: bool = False) -> list[Callable]:
     """The four tools for one investigation; after max_calls calls they refuse (same budget for every model)."""
     w0, w1 = snap.window
     calls = {"n": 0}
@@ -184,4 +185,16 @@ def build_tools(snap: Snapshot, log: EvidenceLog, max_calls: int = TOOL_BUDGET) 
                     break
         return em.out
 
-    return [_budget(_safe(f)) for f in (scan_metric_anomalies, query_metrics, get_logs, get_traces)]
+    def get_neighbors(component: str) -> dict:
+        """Services this component calls and services that call it, from the Deployment configuration (service-address environment variables), not from traces. Returns structure only, no evidence items.
+
+        Args:
+          component: a service name, e.g. frontend.
+        """
+        c = normalize_component(component)
+        edges = {(normalize_component(a), normalize_component(b)) for a, b in calls_edges(MANIFEST_PATH)}
+        return {"component": c, "calls": sorted(b for a, b in edges if a == c),
+                "called_by": sorted(a for a, b in edges if b == c)}
+
+    fns = [scan_metric_anomalies, query_metrics, get_logs, get_traces] + ([get_neighbors] if graph else [])
+    return [_budget(_safe(f)) for f in fns]

@@ -27,7 +27,7 @@ def score_run(run_dir, ids, answers, edges):
             continue
         a = answers[cid]
         hop = hop_distance(edges, ALERT_SERVICE, a["service"])
-        if rec["method"] == "baro":
+        if rec["method"] in ("baro", "mmbaro"):
             scores.append(score_case(cid, rec["ranks"], a, hop, usage=rec.get("usage"), cites=False))
             continue
         report = parse_report(rec.get("report"))
