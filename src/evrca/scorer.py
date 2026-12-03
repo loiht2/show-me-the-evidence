@@ -12,7 +12,7 @@ import numpy as np
 
 from evrca.checker import TESTS
 from evrca.components import component_of_metric, normalize_component
-from evrca.stats import mcnemar_exact, wilson
+from evrca.stats import mcnemar_exact, paired_diff_ci, wilson
 
 
 @dataclass
@@ -94,17 +94,23 @@ def summarize(scores: list[CaseScore]) -> dict:
 
 
 def compare(a: list[CaseScore], b: list[CaseScore], attr: str = "ac1") -> dict:
-    """Exact McNemar on the incidents both methods scored."""
+    """Paired comparison on the incidents both methods scored: exact McNemar and
+    Newcombe's 95% interval for the difference (A - B)."""
     other = {s.case_id: s for s in b}
-    a_only = b_only = 0
+    both = a_only = b_only = neither = 0
     for s in a:
         o = other.get(s.case_id)
         if o is None:
             continue
         x, y = bool(getattr(s, attr)), bool(getattr(o, attr))
+        both += x and y
         a_only += x and not y
         b_only += y and not x
-    return {"a_only": a_only, "b_only": b_only, "p_value": mcnemar_exact(a_only, b_only)}
+        neither += not x and not y
+    n = both + a_only + b_only + neither
+    diff, lo, hi = paired_diff_ci(a_only, b_only, both, neither) if n else (float("nan"),) * 3
+    return {"a_only": a_only, "b_only": b_only, "n": n, "p_value": mcnemar_exact(a_only, b_only),
+            "diff": diff, "ci95": [lo, hi]}
 
 
 def slice_by(scores: list[CaseScore], key: str) -> dict[str, dict]:

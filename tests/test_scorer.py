@@ -43,5 +43,7 @@ def test_summarize_and_compare():
     assert out["n"] == 4 and out["AC@1"]["k"] == 3 and out["EV-AC@1"]["k"] == 2
     ys = [score_case(f"c{i}", ["frontend"], A, 1, cites=False) for i in range(4)]
     assert summarize(ys)["EV-AC@1"] is None
-    assert compare(xs, ys) == {"a_only": 3, "b_only": 0, "p_value": 0.25}
+    c = compare(xs, ys)
+    assert (c["a_only"], c["b_only"], c["n"], c["p_value"]) == (3, 0, 4, 0.25)
+    assert abs(c["diff"] - 0.75) < 1e-12 and c["ci95"][0] < c["diff"] < c["ci95"][1]
     assert set(slice_by(xs, "fault")) == {"cpu"}

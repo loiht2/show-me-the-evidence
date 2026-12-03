@@ -12,6 +12,7 @@ RUNS_DIR = ROOT / "runs"
 RESULTS_DIR = ROOT / "results"
 MANIFEST_PATH = ROOT / "testbeds" / "online-boutique" / "kubernetes-manifests-v0.9.0.yaml"
 
+MAIN_MODEL = "gemini-3.1-flash-lite"   # frozen on 4 Dec (prereg/2026-12-04-claims-and-decision-rules.md)
 ALERT_SERVICE = "frontend"   # the user-facing service; hop distance is measured from here
 REL_CHANGE = 0.10            # relative change of the mean needed to call a series "up" or "down"
 MAX_TOOL_CHARS = int(os.environ.get("EVRCA_MAX_TOOL_CHARS", 6000))  # ~1,500 tokens per tool result (proposal §12)

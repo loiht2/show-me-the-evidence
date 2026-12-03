@@ -32,6 +32,8 @@ async def _turn(runner, session_id: str, text: str, rec: dict, t0: float, max_ll
     msg = types.Content(role="user", parts=[types.Part(text=text)])
     async for ev in runner.run_async(user_id=USER, session_id=session_id, new_message=msg,
                                      run_config=RunConfig(max_llm_calls=max_llm_calls)):
+        if getattr(ev, "model_version", None):
+            rec["model_version"] = ev.model_version
         if ev.usage_metadata:
             rec["usage"]["llm_calls"] += 1
             rec["usage"]["input_tokens"] += ev.usage_metadata.prompt_token_count or 0
@@ -59,7 +61,7 @@ async def run_case(case_dir, model_name: str, method: str = "b2", max_llm_calls:
     session = await runner.session_service.create_session(app_name=APP, user_id=USER)
     rec = {"case_id": snap.case_id, "method": method, "model": model_name, "prompt_version": PROMPT_VERSION,
            "settings": {"max_tool_chars": MAX_TOOL_CHARS, "tool_budget": TOOL_BUDGET},
-           "report": None, "attempts": [], "evidence": [], "trajectory": [],
+           "model_version": None, "report": None, "attempts": [], "evidence": [], "trajectory": [],
            "usage": {"input_tokens": 0, "output_tokens": 0, "llm_calls": 0, "tool_calls": 0, "wall_s": None},
            "error": None}
     t0 = time.time()
