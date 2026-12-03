@@ -1,0 +1,136 @@
+{
+  "n_dev_incidents": 30,
+  "n_citations": 87,
+  "kinds": {
+    "CLEAN": {
+      "n": 87,
+      "pass_all": 87,
+      "expected_failed": 0,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 0,
+        "component": 0,
+        "direction": 0
+      },
+      "false_pass_rate": null,
+      "false_reject_rate": 0.0
+    },
+    "UNISSUED": {
+      "n": 87,
+      "pass_all": 0,
+      "expected_failed": 87,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 87,
+        "component": 87,
+        "direction": 87
+      },
+      "false_pass_rate": 0.0,
+      "false_reject_rate": null
+    },
+    "SIGNAL": {
+      "n": 87,
+      "pass_all": 0,
+      "expected_failed": 87,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 0,
+        "component": 0,
+        "direction": 0
+      },
+      "false_pass_rate": 0.0,
+      "false_reject_rate": null
+    },
+    "WINDOW": {
+      "n": 87,
+      "pass_all": 0,
+      "expected_failed": 87,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 0,
+        "component": 0,
+        "direction": 0
+      },
+      "false_pass_rate": 0.0,
+      "false_reject_rate": null
+    },
+    "COMPONENT": {
+      "n": 87,
+      "pass_all": 0,
+      "expected_failed": 87,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 0,
+        "component": 0,
+        "direction": 0
+      },
+      "false_pass_rate": 0.0,
+      "false_reject_rate": null
+    },
+    "DIRECTION": {
+      "n": 87,
+      "pass_all": 0,
+      "expected_failed": 87,
+      "unexpected": {
+        "exists": 0,
+        "in_window": 0,
+        "component": 0,
+        "direction": 0
+      },
+      "false_pass_rate": 0.0,
+      "false_reject_rate": null
+    }
+  },
+  "false_pass_examples": [],
+  "threshold_sweep": {
+    "dev_citations_changed_vs_0.10": {
+      "0.05": 0,
+      "0.10": 0,
+      "0.15": 3,
+      "0.20": 3
+    },
+    "n": 87,
+    "labelled_direction_agreement": {
+      "0.05": {
+        "agree": 11,
+        "n": 12
+      },
+      "0.10": {
+        "agree": 12,
+        "n": 12
+      },
+      "0.15": {
+        "agree": 12,
+        "n": 12
+      },
+      "0.20": {
+        "agree": 12,
+        "n": 12
+      }
+    },
+    "X10": {
+      "0.05": {
+        "verdict": "F",
+        "direction": "down"
+      },
+      "0.10": {
+        "verdict": "P",
+        "direction": "flat"
+      },
+      "0.15": {
+        "verdict": "P",
+        "direction": "flat"
+      },
+      "0.20": {
+        "verdict": "P",
+        "direction": "flat"
+      },
+      "before": 8.428747124793457,
+      "after": 7.728282621997517,
+      "rel_change": -0.08310422562512276,
+      "claimed": "flat",
+      "human": "P"
+    }
+  },
+  "runtime_s": 34.4
+}
