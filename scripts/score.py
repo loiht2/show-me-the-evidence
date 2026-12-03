@@ -47,6 +47,64 @@ def fmt(r):
     return f"{r['rate']:.2f} ({r['k']}/{r['n']}) [{r['ci95'][0]:.2f}, {r['ci95'][1]:.2f}]"
 
 
+MODEL = "gemini-3.1-flash-lite"
+MAIN = ["baro/baro", "mmbaro/mmbaro", f"b2/{MODEL}", f"b2_cite/{MODEL}", f"react_checker/{MODEL}",
+        f"full/{MODEL}"]
+PAIRS = [("react_checker", "b2"), ("react_checker", "b2_cite"), ("full", "react_checker"), ("full", "b2")]
+APPENDIX_NOTES = {"b2/hosted_vllm_qwen3-8b": "harness failure: 26/30 unparseable answers"}
+ATTRS = (("ac1", "AC@1"), ("ev_ac1", "EV-AC@1"))
+
+
+def classify_runs(names):
+    """(main, appendix, repeats): repeats carry '__r' in the tag; main keeps the MAIN order."""
+    names = list(names)
+    repeats = [n for n in names if "__r" in n.split("/", 1)[-1]]
+    main = [n for n in MAIN if n in names and n not in repeats]
+    appendix = [n for n in names if n not in main and n not in repeats]
+    return main, appendix, repeats
+
+
+def pair_records(all_scores):
+    recs = []
+    for a, b in PAIRS:
+        na, nb = f"{a}/{MODEL}", f"{b}/{MODEL}"
+        if na not in all_scores or nb not in all_scores:
+            continue
+        for attr, _ in ATTRS:
+            c = compare(all_scores[na], all_scores[nb], attr)
+            recs.append({"a": a, "b": b, "attr": attr, **c})
+    return recs
+
+
+def pair_line(r):
+    label = dict(ATTRS)[r["attr"]]
+    lo, hi = r["ci95"]
+    return (f"{r['a']} vs {r['b']} ({label}): diff {r['diff']:+.2f}, Newcombe 95% CI [{lo:.2f}, {hi:.2f}], "
+            f"exact McNemar p = {r['p_value']:.3f}, only {r['a']} right / only {r['b']} right = "
+            f"{r['a_only']}/{r['b_only']}, n = {r['n']}")
+
+
+def pair_lines(all_scores):
+    return [pair_line(r) for r in pair_records(all_scores)]
+
+
+def table_rows(names, out):
+    rows = []
+    for name in names:
+        s, r = out[name]["summary"], out[name]
+        p95 = "—" if s["p95_wall_s"] is None else f"{s['p95_wall_s']:.1f}"
+        tok = "—" if s["mean_tokens"] is None else f"{s['mean_tokens']:,.0f}"
+        note = APPENDIX_NOTES.get(name)
+        label = f"{name} ({note})" if note else name
+        rows.append(f"| {label} | {fmt(s['AC@1'])} | {fmt(s['EV-AC@1'])} | {s['AC@3']['rate']:.2f} | "
+                    f"{s['abstain']['k']} | {p95} | {tok} | {len(r['skipped'])} |")
+    return rows
+
+
+HEADER = ["| Method | AC@1 [95% CI] | EV-AC@1 [95% CI] | AC@3 | Abstain | p95 time (s) | Tokens / incident | Skipped |",
+          "|---|---|---|---|---|---|---|---|"]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev")
@@ -54,9 +112,10 @@ def main() -> None:
     ids = (SPLITS_DIR / f"{args.split}.txt").read_text().split()
     answers, edges = load_answers(ANSWERS_PATH), calls_edges(MANIFEST_PATH)
     runs = {f"{d.parent.name}/{d.name}": d for d in sorted(RUNS_DIR.glob("*/*")) if d.is_dir()}
+    main_names, appendix_names, _ = classify_runs(runs)
     out, all_scores = {}, {}
-    for name, d in runs.items():
-        scores, skipped = score_run(d, ids, answers, edges)
+    for name in main_names + appendix_names:
+        scores, skipped = score_run(runs[name], ids, answers, edges)
         all_scores[name] = scores
         out[name] = {"summary": summarize(scores), "skipped": skipped,
                      "by_fault": slice_by(scores, "fault"), "by_hop": slice_by(scores, "hop"),
@@ -65,26 +124,28 @@ def main() -> None:
         for name, scores in all_scores.items():
             if name != "baro/baro":
                 out[name]["vs_baro_ac1"] = compare(scores, all_scores["baro/baro"])
+    out["_pairs"] = pair_records(all_scores)
     RESULTS_DIR.mkdir(exist_ok=True)
     (RESULTS_DIR / f"{args.split}_baseline.json").write_text(json.dumps(out, indent=1, default=str))
 
-    md = [f"# {args.split} results (RE2-OB, n = {len(ids)})", "",
-          "| Method | AC@1 [95% CI] | EV-AC@1 [95% CI] | AC@3 | Abstain | p95 time (s) | Tokens / incident | Skipped |",
-          "|---|---|---|---|---|---|---|---|"]
-    for name, r in out.items():
-        s = r["summary"]
-        p95 = "—" if s["p95_wall_s"] is None else f"{s['p95_wall_s']:.1f}"
-        tok = "—" if s["mean_tokens"] is None else f"{s['mean_tokens']:,.0f}"
-        md.append(f"| {name} | {fmt(s['AC@1'])} | {fmt(s['EV-AC@1'])} | {s['AC@3']['rate']:.2f} | "
-                  f"{s['abstain']['k']} | {p95} | {tok} | {len(r['skipped'])} |")
+    md = [f"# {args.split} results (RE2-OB, n = {len(ids)})", ""] + HEADER + table_rows(main_names, out)
+    if appendix_names:
+        md += ["", "## Appendix (not part of the comparison)", ""] + HEADER + table_rows(appendix_names, out)
     for key in ("by_fault", "by_hop"):
-        cols = sorted(set().union(*(r[key].keys() for r in out.values())))
+        cols = sorted(set().union(*(out[n][key].keys() for n in main_names))) if main_names else []
+        if not cols:
+            continue
         md += ["", f"## AC@1 {key.replace('_', ' ')}", "", "| Method | " + " | ".join(cols) + " |",
                "|---|" + "---|" * len(cols)]
-        for name, r in out.items():
+        for name in main_names:
+            r = out[name]
             cells = [f"{r[key][c]['AC@1']['k']}/{r[key][c]['AC@1']['n']}" if c in r[key] else "—" for c in cols]
             md.append(f"| {name} | " + " | ".join(cells) + " |")
-    for name, r in out.items():
+    lines = pair_lines(all_scores)
+    if lines:
+        md += ["", "## Paired comparisons", ""] + [f"- {ln}" for ln in lines]
+    for name in main_names:
+        r = out[name]
         if "vs_baro_ac1" in r:
             c = r["vs_baro_ac1"]
             md.append(f"\nMcNemar {name} vs BARO (AC@1): only {name} right = {c['a_only']}, "
