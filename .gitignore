@@ -9,3 +9,4 @@ report/*.pdf
 report/signature.png
 report/*.md
 *.code-workspace
+runs/.llm.lock
