@@ -8,3 +8,4 @@ credentials
 report/*.pdf
 report/signature.png
 report/*.md
+*.code-workspace
