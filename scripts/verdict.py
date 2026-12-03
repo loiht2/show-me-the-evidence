@@ -39,7 +39,7 @@ def _stat(s):
 
 
 def _pending(rid, text):
-    return {"id": rid, "status": PENDING, "sentence": f"{rid}: {text} is {PENDING}."}
+    return {"id": rid, "status": PENDING, "sentence": f"{text}: {PENDING}."}
 
 
 def guards(full, rc, ev_tol, wall_cap=300.0):
@@ -84,6 +84,7 @@ def c1_rules(data):
 
 
 def evaluate(data, split):
+    data = {k: v for k, v in data.items() if isinstance(v, dict) and v.get("cases")}   # empty runs count as missing
     rules, gl = [], []
     if FULL in data and B2 in data and split == "dev":
         s = paired(data[FULL]["cases"], data[B2]["cases"], "ev_ac1")

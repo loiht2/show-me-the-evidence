@@ -74,3 +74,9 @@ def test_cli_files(tmp_path, monkeypatch):
     (tmp_path / "dev_baseline.json").write_text(json.dumps({RC: run([1] * 30), B2: run([0] * 30)}))
     verdict.write_verdict("dev")
     assert (tmp_path / "dev_verdict.json").exists() and (tmp_path / "dev_verdict.md").exists()
+
+
+def test_empty_run_counts_as_missing():
+    empty = {"summary": {"mean_tokens": None, "p95_wall_s": None, "EV-AC@1": None}, "cases": []}
+    res = verdict.evaluate({RC: run([1] * 30), B2C: empty}, "dev")
+    assert "pending" in rule(res, "C1_b2c")["status"]

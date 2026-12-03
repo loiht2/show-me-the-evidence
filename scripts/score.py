@@ -116,10 +116,14 @@ def main() -> None:
     out, all_scores = {}, {}
     for name in main_names + appendix_names:
         scores, skipped = score_run(runs[name], ids, answers, edges)
+        if not scores and all(k["kind"] == "missing" for k in skipped):
+            continue                                    # run directory exists but nothing has been written yet
         all_scores[name] = scores
         out[name] = {"summary": summarize(scores), "skipped": skipped,
                      "by_fault": slice_by(scores, "fault"), "by_hop": slice_by(scores, "hop"),
                      "cases": [s.to_dict() for s in scores]}
+    main_names = [n for n in main_names if n in out]
+    appendix_names = [n for n in appendix_names if n in out]
     if "baro/baro" in all_scores:
         for name, scores in all_scores.items():
             if name != "baro/baro":
