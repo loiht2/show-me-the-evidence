@@ -1,4 +1,2445 @@
 {
+ "baro/baro": {
+  "summary": {
+   "n": 30,
+   "AC@1": {
+    "k": 4,
+    "n": 30,
+    "rate": 0.13333333333333333,
+    "ci95": [
+     0.05309569424218104,
+     0.2968168394441695
+    ]
+   },
+   "AC@3": {
+    "k": 26,
+    "n": 30,
+    "rate": 0.8666666666666667,
+    "ci95": [
+     0.7031831605558306,
+     0.9469043057578189
+    ]
+   },
+   "EV-AC@1": null,
+   "abstain": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.113517091390478
+    ]
+   },
+   "p95_wall_s": 0.06549999999999997,
+   "mean_tokens": null,
+   "mean_tool_calls": null,
+   "citations": {
+    "n": 0,
+    "passed": 0,
+    "failed_by_test": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    }
+   }
+  },
+  "skipped": [],
+  "by_fault": {
+   "cpu": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.8999999999999999,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "delay": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.068,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "disk": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.05,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "loss": {
+    "n": 5,
+    "AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.06,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "mem": {
+    "n": 5,
+    "AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.06,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "socket": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.05,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "by_hop": {
+   "1": {
+    "n": 24,
+    "AC@1": {
+     "k": 3,
+     "n": 24,
+     "rate": 0.125,
+     "ci95": [
+      0.04344255039315584,
+      0.3100428814785757
+     ]
+    },
+    "AC@3": {
+     "k": 20,
+     "n": 24,
+     "rate": 0.8333333333333334,
+     "ci95": [
+      0.6414652961213058,
+      0.9332143199927109
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ]
+    },
+    "p95_wall_s": 0.06849999999999998,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "2": {
+    "n": 6,
+    "AC@1": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.16666666666666666,
+     "ci95": [
+      0.03005258587173032,
+      0.563509436563646
+     ]
+    },
+    "AC@3": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6096569663469354,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903430336530645
+     ]
+    },
+    "p95_wall_s": 0.06,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "cases": [
+   {
+    "case_id": "re2-ob-0004",
+    "answer": "checkoutservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 1.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0006",
+    "answer": "emailservice",
+    "fault": "loss",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0014",
+    "answer": "currencyservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0021",
+    "answer": "checkoutservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "emailservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0029",
+    "answer": "currencyservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0032",
+    "answer": "emailservice",
+    "fault": "mem",
+    "hop": 2,
+    "top": [
+     "emailservice",
+     "redis",
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0034",
+    "answer": "productcatalogservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0039",
+    "answer": "checkoutservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "emailservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0040",
+    "answer": "productcatalogservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0041",
+    "answer": "productcatalogservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0042",
+    "answer": "productcatalogservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0043",
+    "answer": "productcatalogservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "productcatalogservice",
+     "recommendationservice",
+     "redis"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0046",
+    "answer": "emailservice",
+    "fault": "cpu",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0047",
+    "answer": "currencyservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0048",
+    "answer": "recommendationservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "currencyservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0050",
+    "answer": "emailservice",
+    "fault": "socket",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0051",
+    "answer": "currencyservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "paymentservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0055",
+    "answer": "productcatalogservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "productcatalogservice",
+     "redis",
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0058",
+    "answer": "checkoutservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "emailservice",
+     "shippingservice"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.07,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0061",
+    "answer": "currencyservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "cartservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0062",
+    "answer": "recommendationservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "paymentservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0065",
+    "answer": "emailservice",
+    "fault": "delay",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0069",
+    "answer": "recommendationservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "recommendationservice",
+     "redis",
+     "cartservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0071",
+    "answer": "recommendationservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0077",
+    "answer": "checkoutservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0078",
+    "answer": "recommendationservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0079",
+    "answer": "currencyservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0082",
+    "answer": "emailservice",
+    "fault": "disk",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0085",
+    "answer": "recommendationservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.06,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0086",
+    "answer": "checkoutservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.05,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   }
+  ]
+ },
+ "mmbaro/mmbaro": {
+  "summary": {
+   "n": 30,
+   "AC@1": {
+    "k": 4,
+    "n": 30,
+    "rate": 0.13333333333333333,
+    "ci95": [
+     0.05309569424218104,
+     0.2968168394441695
+    ]
+   },
+   "AC@3": {
+    "k": 26,
+    "n": 30,
+    "rate": 0.8666666666666667,
+    "ci95": [
+     0.7031831605558306,
+     0.9469043057578189
+    ]
+   },
+   "EV-AC@1": null,
+   "abstain": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.113517091390478
+    ]
+   },
+   "p95_wall_s": 0.14099999999999993,
+   "mean_tokens": null,
+   "mean_tool_calls": null,
+   "citations": {
+    "n": 0,
+    "passed": 0,
+    "failed_by_test": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    }
+   }
+  },
+  "skipped": [],
+  "by_fault": {
+   "cpu": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.128,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "delay": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.13,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "disk": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.118,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "loss": {
+    "n": 5,
+    "AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.174,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "mem": {
+    "n": 5,
+    "AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.128,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "socket": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 0.13,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "by_hop": {
+   "1": {
+    "n": 24,
+    "AC@1": {
+     "k": 3,
+     "n": 24,
+     "rate": 0.125,
+     "ci95": [
+      0.04344255039315584,
+      0.3100428814785757
+     ]
+    },
+    "AC@3": {
+     "k": 20,
+     "n": 24,
+     "rate": 0.8333333333333334,
+     "ci95": [
+      0.6414652961213058,
+      0.9332143199927109
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ]
+    },
+    "p95_wall_s": 0.14699999999999996,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "2": {
+    "n": 6,
+    "AC@1": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.16666666666666666,
+     "ci95": [
+      0.03005258587173032,
+      0.563509436563646
+     ]
+    },
+    "AC@3": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6096569663469354,
+      1.0
+     ]
+    },
+    "EV-AC@1": null,
+    "abstain": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903430336530645
+     ]
+    },
+    "p95_wall_s": 0.1275,
+    "mean_tokens": null,
+    "mean_tool_calls": null,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "cases": [
+   {
+    "case_id": "re2-ob-0004",
+    "answer": "checkoutservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0006",
+    "answer": "emailservice",
+    "fault": "loss",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0014",
+    "answer": "currencyservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0021",
+    "answer": "checkoutservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0029",
+    "answer": "currencyservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0032",
+    "answer": "emailservice",
+    "fault": "mem",
+    "hop": 2,
+    "top": [
+     "emailservice",
+     "redis",
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0034",
+    "answer": "productcatalogservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0039",
+    "answer": "checkoutservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "emailservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0040",
+    "answer": "productcatalogservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0041",
+    "answer": "productcatalogservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0042",
+    "answer": "productcatalogservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "productcatalogservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0043",
+    "answer": "productcatalogservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "productcatalogservice",
+     "recommendationservice",
+     "redis"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.15,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0046",
+    "answer": "emailservice",
+    "fault": "cpu",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0047",
+    "answer": "currencyservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0048",
+    "answer": "recommendationservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0050",
+    "answer": "emailservice",
+    "fault": "socket",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0051",
+    "answer": "currencyservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "currencyservice",
+     "paymentservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0055",
+    "answer": "productcatalogservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "productcatalogservice",
+     "redis",
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0058",
+    "answer": "checkoutservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "emailservice",
+     "shippingservice"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0061",
+    "answer": "currencyservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "cartservice",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0062",
+    "answer": "recommendationservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "paymentservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0065",
+    "answer": "emailservice",
+    "fault": "delay",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0069",
+    "answer": "recommendationservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "recommendationservice",
+     "redis",
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.18,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0071",
+    "answer": "recommendationservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0077",
+    "answer": "checkoutservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "shippingservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0078",
+    "answer": "recommendationservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "frontend"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0079",
+    "answer": "currencyservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "cartservice",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.13,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0082",
+    "answer": "emailservice",
+    "fault": "disk",
+    "hop": 2,
+    "top": [
+     "redis",
+     "emailservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.11,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0085",
+    "answer": "recommendationservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   },
+   {
+    "case_id": "re2-ob-0086",
+    "answer": "checkoutservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice",
+     "cartservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": null,
+    "abstained": false,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 0.12,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null
+   }
+  ],
+  "vs_baro_ac1": {
+   "a_only": 0,
+   "b_only": 0,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.08324586701968384,
+    0.08324586701968384
+   ]
+  }
+ },
  "b2/gemini-3.1-flash-lite": {
   "summary": {
    "n": 30,
@@ -1232,2407 +3673,14 @@
   "vs_baro_ac1": {
    "a_only": 21,
    "b_only": 1,
-   "p_value": 1.0967254638671875e-05
-  }
- },
- "b2/hosted_vllm_qwen3-8b": {
-  "summary": {
    "n": 30,
-   "AC@1": {
-    "k": 4,
-    "n": 30,
-    "rate": 0.13333333333333333,
-    "ci95": [
-     0.05309569424218104,
-     0.2968168394441695
-    ]
-   },
-   "AC@3": {
-    "k": 4,
-    "n": 30,
-    "rate": 0.13333333333333333,
-    "ci95": [
-     0.05309569424218104,
-     0.2968168394441695
-    ]
-   },
-   "EV-AC@1": {
-    "k": 2,
-    "n": 30,
-    "rate": 0.06666666666666667,
-    "ci95": [
-     0.01847663532769335,
-     0.21323817721072091
-    ]
-   },
-   "abstain": {
-    "k": 26,
-    "n": 30,
-    "rate": 0.8666666666666667,
-    "ci95": [
-     0.7031831605558306,
-     0.9469043057578189
-    ]
-   },
-   "p95_wall_s": 167.50249999999997,
-   "mean_tokens": 137004.8,
-   "mean_tool_calls": 11.0,
-   "citations": {
-    "n": 30,
-    "passed": 25,
-    "failed_by_test": {
-     "exists": 3,
-     "in_window": 0,
-     "component": 4,
-     "direction": 0
-    }
-   }
-  },
-  "skipped": [],
-  "by_fault": {
-   "cpu": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "EV-AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "abstain": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "p95_wall_s": 158.064,
-    "mean_tokens": 192096.0,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "delay": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "EV-AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "abstain": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "p95_wall_s": 142.17,
-    "mean_tokens": 117046.0,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "disk": {
-    "n": 5,
-    "AC@1": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "AC@3": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "EV-AC@1": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "abstain": {
-     "k": 4,
-     "n": 5,
-     "rate": 0.8,
-     "ci95": [
-      0.3755282641185388,
-      0.9637768390302125
-     ]
-    },
-    "p95_wall_s": 164.376,
-    "mean_tokens": 127241.0,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 6,
-     "passed": 6,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "loss": {
-    "n": 5,
-    "AC@1": {
-     "k": 2,
-     "n": 5,
-     "rate": 0.4,
-     "ci95": [
-      0.1176182311592533,
-      0.769280067791163
-     ]
-    },
-    "AC@3": {
-     "k": 2,
-     "n": 5,
-     "rate": 0.4,
-     "ci95": [
-      0.1176182311592533,
-      0.769280067791163
-     ]
-    },
-    "EV-AC@1": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "abstain": {
-     "k": 3,
-     "n": 5,
-     "rate": 0.6,
-     "ci95": [
-      0.23071993220883708,
-      0.8823817688407467
-     ]
-    },
-    "p95_wall_s": 158.14600000000002,
-    "mean_tokens": 130085.2,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 20,
-     "passed": 17,
-     "failed_by_test": {
-      "exists": 1,
-      "in_window": 0,
-      "component": 3,
-      "direction": 0
-     }
-    }
-   },
-   "mem": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "EV-AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "abstain": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "p95_wall_s": 166.60399999999998,
-    "mean_tokens": 142231.2,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "socket": {
-    "n": 5,
-    "AC@1": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "AC@3": {
-     "k": 1,
-     "n": 5,
-     "rate": 0.2,
-     "ci95": [
-      0.03622316096978745,
-      0.6244717358814613
-     ]
-    },
-    "EV-AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "abstain": {
-     "k": 4,
-     "n": 5,
-     "rate": 0.8,
-     "ci95": [
-      0.3755282641185388,
-      0.9637768390302125
-     ]
-    },
-    "p95_wall_s": 209.70799999999997,
-    "mean_tokens": 113329.4,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 4,
-     "passed": 2,
-     "failed_by_test": {
-      "exists": 2,
-      "in_window": 0,
-      "component": 1,
-      "direction": 0
-     }
-    }
-   }
-  },
-  "by_hop": {
-   "1": {
-    "n": 24,
-    "AC@1": {
-     "k": 3,
-     "n": 24,
-     "rate": 0.125,
-     "ci95": [
-      0.04344255039315584,
-      0.3100428814785757
-     ]
-    },
-    "AC@3": {
-     "k": 3,
-     "n": 24,
-     "rate": 0.125,
-     "ci95": [
-      0.04344255039315584,
-      0.3100428814785757
-     ]
-    },
-    "EV-AC@1": {
-     "k": 2,
-     "n": 24,
-     "rate": 0.08333333333333333,
-     "ci95": [
-      0.023158327842973503,
-      0.258492152014506
-     ]
-    },
-    "abstain": {
-     "k": 21,
-     "n": 24,
-     "rate": 0.875,
-     "ci95": [
-      0.6899571185214243,
-      0.9565574496068442
-     ]
-    },
-    "p95_wall_s": 168.98749999999998,
-    "mean_tokens": 142092.41666666666,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 22,
-     "passed": 20,
-     "failed_by_test": {
-      "exists": 2,
-      "in_window": 0,
-      "component": 1,
-      "direction": 0
-     }
-    }
-   },
-   "2": {
-    "n": 6,
-    "AC@1": {
-     "k": 1,
-     "n": 6,
-     "rate": 0.16666666666666666,
-     "ci95": [
-      0.03005258587173032,
-      0.563509436563646
-     ]
-    },
-    "AC@3": {
-     "k": 1,
-     "n": 6,
-     "rate": 0.16666666666666666,
-     "ci95": [
-      0.03005258587173032,
-      0.563509436563646
-     ]
-    },
-    "EV-AC@1": {
-     "k": 0,
-     "n": 6,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.3903430336530645
-     ]
-    },
-    "abstain": {
-     "k": 5,
-     "n": 6,
-     "rate": 0.8333333333333334,
-     "ci95": [
-      0.43649056343635395,
-      0.9699474141282697
-     ]
-    },
-    "p95_wall_s": 135.5575,
-    "mean_tokens": 116654.33333333333,
-    "mean_tool_calls": 11.0,
-    "citations": {
-     "n": 8,
-     "passed": 5,
-     "failed_by_test": {
-      "exists": 1,
-      "in_window": 0,
-      "component": 3,
-      "direction": 0
-     }
-    }
-   }
-  },
-  "cases": [
-   {
-    "case_id": "re2-ob-0004",
-    "answer": "checkoutservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 59.75,
-    "input_tokens": 88683,
-    "output_tokens": 1935,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0006",
-    "answer": "emailservice",
-    "fault": "loss",
-    "hop": 2,
-    "top": [
-     "emailservice",
-     "checkoutservice"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": false,
-    "abstained": false,
-    "n_citations": 8,
-    "n_citations_passed": 5,
-    "failed_tests": {
-     "exists": 1,
-     "in_window": 0,
-     "component": 3,
-     "direction": 0
-    },
-    "wall_s": 34.1,
-    "input_tokens": 78003,
-    "output_tokens": 1158,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0014",
-    "answer": "currencyservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 64.49,
-    "input_tokens": 100764,
-    "output_tokens": 2327,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0021",
-    "answer": "checkoutservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 50.83,
-    "input_tokens": 97421,
-    "output_tokens": 1513,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0029",
-    "answer": "currencyservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 154.1,
-    "input_tokens": 255354,
-    "output_tokens": 5775,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0032",
-    "answer": "emailservice",
-    "fault": "mem",
-    "hop": 2,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 63.07,
-    "input_tokens": 90521,
-    "output_tokens": 2294,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0034",
-    "answer": "productcatalogservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 155.96,
-    "input_tokens": 143413,
-    "output_tokens": 5266,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0039",
-    "answer": "checkoutservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 61.64,
-    "input_tokens": 99319,
-    "output_tokens": 2208,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0040",
-    "answer": "productcatalogservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 164.78,
-    "input_tokens": 168315,
-    "output_tokens": 5874,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0041",
-    "answer": "productcatalogservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 245.52,
-    "input_tokens": 209558,
-    "output_tokens": 9882,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0042",
-    "answer": "productcatalogservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 56.83,
-    "input_tokens": 98552,
-    "output_tokens": 2004,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0043",
-    "answer": "productcatalogservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [
-     "productcatalogservice",
-     "recommendationservice",
-     "frontend"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": true,
-    "abstained": false,
-    "n_citations": 12,
-    "n_citations_passed": 12,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 36.36,
-    "input_tokens": 77862,
-    "output_tokens": 1325,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0046",
-    "answer": "emailservice",
-    "fault": "cpu",
-    "hop": 2,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 158.59,
-    "input_tokens": 207852,
-    "output_tokens": 6164,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0047",
-    "answer": "currencyservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 158.18,
-    "input_tokens": 193999,
-    "output_tokens": 5830,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0048",
-    "answer": "recommendationservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 51.91,
-    "input_tokens": 97658,
-    "output_tokens": 1775,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0050",
-    "answer": "emailservice",
-    "fault": "socket",
-    "hop": 2,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 66.46,
-    "input_tokens": 110580,
-    "output_tokens": 2381,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0051",
-    "answer": "currencyservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 162.76,
-    "input_tokens": 183319,
-    "output_tokens": 6426,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0055",
-    "answer": "productcatalogservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 169.73,
-    "input_tokens": 154169,
-    "output_tokens": 6264,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0058",
-    "answer": "checkoutservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 161.59,
-    "input_tokens": 182259,
-    "output_tokens": 6236,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0061",
-    "answer": "currencyservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 147.54,
-    "input_tokens": 273252,
-    "output_tokens": 5739,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0062",
-    "answer": "recommendationservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 55.38,
-    "input_tokens": 93275,
-    "output_tokens": 1950,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0065",
-    "answer": "emailservice",
-    "fault": "delay",
-    "hop": 2,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 59.93,
-    "input_tokens": 95736,
-    "output_tokens": 2127,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0069",
-    "answer": "recommendationservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 158.01,
-    "input_tokens": 184446,
-    "output_tokens": 6276,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0071",
-    "answer": "recommendationservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 46.64,
-    "input_tokens": 99262,
-    "output_tokens": 1622,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0077",
-    "answer": "checkoutservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [
-     "checkoutservice"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": false,
-    "abstained": false,
-    "n_citations": 4,
-    "n_citations_passed": 2,
-    "failed_tests": {
-     "exists": 2,
-     "in_window": 0,
-     "component": 1,
-     "direction": 0
-    },
-    "wall_s": 23.41,
-    "input_tokens": 63440,
-    "output_tokens": 648,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0078",
-    "answer": "recommendationservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 50.82,
-    "input_tokens": 96107,
-    "output_tokens": 1738,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0079",
-    "answer": "currencyservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 27.95,
-    "input_tokens": 68734,
-    "output_tokens": 540,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0082",
-    "answer": "emailservice",
-    "fault": "disk",
-    "hop": 2,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 63.45,
-    "input_tokens": 100846,
-    "output_tokens": 2264,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0085",
-    "answer": "recommendationservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": false,
-    "abstained": true,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 154.58,
-    "input_tokens": 222247,
-    "output_tokens": 5929,
-    "tool_calls": 11
-   },
-   {
-    "case_id": "re2-ob-0086",
-    "answer": "checkoutservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [
-     "checkoutservice",
-     "redis"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": true,
-    "abstained": false,
-    "n_citations": 6,
-    "n_citations_passed": 6,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 31.67,
-    "input_tokens": 68675,
-    "output_tokens": 1053,
-    "tool_calls": 11
-   }
-  ],
-  "vs_baro_ac1": {
-   "a_only": 3,
-   "b_only": 3,
-   "p_value": 1.0
+   "p_value": 1.0967254638671875e-05,
+   "diff": 0.6666666666666667,
+   "ci95": [
+    0.42284071341094775,
+    0.8018641889748289
+   ]
   }
- },
- "baro/baro": {
-  "summary": {
-   "n": 30,
-   "AC@1": {
-    "k": 4,
-    "n": 30,
-    "rate": 0.13333333333333333,
-    "ci95": [
-     0.05309569424218104,
-     0.2968168394441695
-    ]
-   },
-   "AC@3": {
-    "k": 26,
-    "n": 30,
-    "rate": 0.8666666666666667,
-    "ci95": [
-     0.7031831605558306,
-     0.9469043057578189
-    ]
-   },
-   "EV-AC@1": null,
-   "abstain": {
-    "k": 0,
-    "n": 30,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.113517091390478
-    ]
-   },
-   "p95_wall_s": 0.06549999999999997,
-   "mean_tokens": null,
-   "mean_tool_calls": null,
-   "citations": {
-    "n": 0,
-    "passed": 0,
-    "failed_by_test": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    }
-   }
-  },
-  "skipped": [],
-  "by_fault": {
-   "cpu": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 4,
-     "n": 5,
-     "rate": 0.8,
-     "ci95": [
-      0.3755282641185388,
-      0.9637768390302125
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.8999999999999999,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "delay": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 3,
-     "n": 5,
-     "rate": 0.6,
-     "ci95": [
-      0.23071993220883708,
-      0.8823817688407467
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.068,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "disk": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.05,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "loss": {
-    "n": 5,
-    "AC@1": {
-     "k": 2,
-     "n": 5,
-     "rate": 0.4,
-     "ci95": [
-      0.1176182311592533,
-      0.769280067791163
-     ]
-    },
-    "AC@3": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.06,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "mem": {
-    "n": 5,
-    "AC@1": {
-     "k": 2,
-     "n": 5,
-     "rate": 0.4,
-     "ci95": [
-      0.1176182311592533,
-      0.769280067791163
-     ]
-    },
-    "AC@3": {
-     "k": 5,
-     "n": 5,
-     "rate": 1.0,
-     "ci95": [
-      0.5655085052479191,
-      1.0
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.06,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "socket": {
-    "n": 5,
-    "AC@1": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "AC@3": {
-     "k": 4,
-     "n": 5,
-     "rate": 0.8,
-     "ci95": [
-      0.3755282641185388,
-      0.9637768390302125
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 5,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.43449149475208104
-     ]
-    },
-    "p95_wall_s": 0.05,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   }
-  },
-  "by_hop": {
-   "1": {
-    "n": 24,
-    "AC@1": {
-     "k": 3,
-     "n": 24,
-     "rate": 0.125,
-     "ci95": [
-      0.04344255039315584,
-      0.3100428814785757
-     ]
-    },
-    "AC@3": {
-     "k": 20,
-     "n": 24,
-     "rate": 0.8333333333333334,
-     "ci95": [
-      0.6414652961213058,
-      0.9332143199927109
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 24,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.13798057582897535
-     ]
-    },
-    "p95_wall_s": 0.06849999999999998,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   },
-   "2": {
-    "n": 6,
-    "AC@1": {
-     "k": 1,
-     "n": 6,
-     "rate": 0.16666666666666666,
-     "ci95": [
-      0.03005258587173032,
-      0.563509436563646
-     ]
-    },
-    "AC@3": {
-     "k": 6,
-     "n": 6,
-     "rate": 1.0,
-     "ci95": [
-      0.6096569663469354,
-      1.0
-     ]
-    },
-    "EV-AC@1": null,
-    "abstain": {
-     "k": 0,
-     "n": 6,
-     "rate": 0.0,
-     "ci95": [
-      0.0,
-      0.3903430336530645
-     ]
-    },
-    "p95_wall_s": 0.06,
-    "mean_tokens": null,
-    "mean_tool_calls": null,
-    "citations": {
-     "n": 0,
-     "passed": 0,
-     "failed_by_test": {
-      "exists": 0,
-      "in_window": 0,
-      "component": 0,
-      "direction": 0
-     }
-    }
-   }
-  },
-  "cases": [
-   {
-    "case_id": "re2-ob-0004",
-    "answer": "checkoutservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 1.11,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0006",
-    "answer": "emailservice",
-    "fault": "loss",
-    "hop": 2,
-    "top": [
-     "redis",
-     "emailservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0014",
-    "answer": "currencyservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "frontend"
-    ],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0021",
-    "answer": "checkoutservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "emailservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0029",
-    "answer": "currencyservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [
-     "redis",
-     "currencyservice",
-     "recommendationservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0032",
-    "answer": "emailservice",
-    "fault": "mem",
-    "hop": 2,
-    "top": [
-     "emailservice",
-     "redis",
-     "checkoutservice"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0034",
-    "answer": "productcatalogservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [
-     "redis",
-     "productcatalogservice",
-     "recommendationservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0039",
-    "answer": "checkoutservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "emailservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0040",
-    "answer": "productcatalogservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [
-     "redis",
-     "productcatalogservice",
-     "recommendationservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0041",
-    "answer": "productcatalogservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [
-     "redis",
-     "productcatalogservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0042",
-    "answer": "productcatalogservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [
-     "redis",
-     "productcatalogservice",
-     "recommendationservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0043",
-    "answer": "productcatalogservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [
-     "productcatalogservice",
-     "recommendationservice",
-     "redis"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0046",
-    "answer": "emailservice",
-    "fault": "cpu",
-    "hop": 2,
-    "top": [
-     "redis",
-     "emailservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0047",
-    "answer": "currencyservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [
-     "redis",
-     "currencyservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0048",
-    "answer": "recommendationservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [
-     "redis",
-     "recommendationservice",
-     "currencyservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0050",
-    "answer": "emailservice",
-    "fault": "socket",
-    "hop": 2,
-    "top": [
-     "redis",
-     "emailservice",
-     "checkoutservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0051",
-    "answer": "currencyservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [
-     "redis",
-     "currencyservice",
-     "paymentservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0055",
-    "answer": "productcatalogservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [
-     "productcatalogservice",
-     "redis",
-     "recommendationservice"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0058",
-    "answer": "checkoutservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [
-     "redis",
-     "emailservice",
-     "shippingservice"
-    ],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.07,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0061",
-    "answer": "currencyservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [
-     "redis",
-     "cartservice",
-     "recommendationservice"
-    ],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0062",
-    "answer": "recommendationservice",
-    "fault": "delay",
-    "hop": 1,
-    "top": [
-     "redis",
-     "recommendationservice",
-     "paymentservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0065",
-    "answer": "emailservice",
-    "fault": "delay",
-    "hop": 2,
-    "top": [
-     "redis",
-     "emailservice",
-     "checkoutservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0069",
-    "answer": "recommendationservice",
-    "fault": "loss",
-    "hop": 1,
-    "top": [
-     "recommendationservice",
-     "redis",
-     "cartservice"
-    ],
-    "ac1": true,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0071",
-    "answer": "recommendationservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [
-     "redis",
-     "recommendationservice",
-     "checkoutservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0077",
-    "answer": "checkoutservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0078",
-    "answer": "recommendationservice",
-    "fault": "mem",
-    "hop": 1,
-    "top": [
-     "redis",
-     "recommendationservice",
-     "frontend"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0079",
-    "answer": "currencyservice",
-    "fault": "socket",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "frontend"
-    ],
-    "ac1": false,
-    "ac3": false,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0082",
-    "answer": "emailservice",
-    "fault": "disk",
-    "hop": 2,
-    "top": [
-     "redis",
-     "emailservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0085",
-    "answer": "recommendationservice",
-    "fault": "cpu",
-    "hop": 1,
-    "top": [
-     "redis",
-     "recommendationservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.06,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   },
-   {
-    "case_id": "re2-ob-0086",
-    "answer": "checkoutservice",
-    "fault": "disk",
-    "hop": 1,
-    "top": [
-     "redis",
-     "checkoutservice",
-     "cartservice"
-    ],
-    "ac1": false,
-    "ac3": true,
-    "ev_ac1": null,
-    "abstained": false,
-    "n_citations": 0,
-    "n_citations_passed": 0,
-    "failed_tests": {
-     "exists": 0,
-     "in_window": 0,
-     "component": 0,
-     "direction": 0
-    },
-    "wall_s": 0.05,
-    "input_tokens": null,
-    "output_tokens": null,
-    "tool_calls": null
-   }
-  ]
  },
  "react_checker/gemini-3.1-flash-lite": {
   "summary": {
@@ -4868,7 +4916,1233 @@
   "vs_baro_ac1": {
    "a_only": 21,
    "b_only": 1,
-   "p_value": 1.0967254638671875e-05
+   "n": 30,
+   "p_value": 1.0967254638671875e-05,
+   "diff": 0.6666666666666667,
+   "ci95": [
+    0.42284071341094775,
+    0.8018641889748289
+   ]
   }
- }
+ },
+ "b2/hosted_vllm_qwen3-8b": {
+  "summary": {
+   "n": 30,
+   "AC@1": {
+    "k": 4,
+    "n": 30,
+    "rate": 0.13333333333333333,
+    "ci95": [
+     0.05309569424218104,
+     0.2968168394441695
+    ]
+   },
+   "AC@3": {
+    "k": 4,
+    "n": 30,
+    "rate": 0.13333333333333333,
+    "ci95": [
+     0.05309569424218104,
+     0.2968168394441695
+    ]
+   },
+   "EV-AC@1": {
+    "k": 2,
+    "n": 30,
+    "rate": 0.06666666666666667,
+    "ci95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "abstain": {
+    "k": 26,
+    "n": 30,
+    "rate": 0.8666666666666667,
+    "ci95": [
+     0.7031831605558306,
+     0.9469043057578189
+    ]
+   },
+   "p95_wall_s": 167.50249999999997,
+   "mean_tokens": 137004.8,
+   "mean_tool_calls": 11.0,
+   "citations": {
+    "n": 30,
+    "passed": 25,
+    "failed_by_test": {
+     "exists": 3,
+     "in_window": 0,
+     "component": 4,
+     "direction": 0
+    }
+   }
+  },
+  "skipped": [],
+  "by_fault": {
+   "cpu": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "EV-AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "abstain": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "p95_wall_s": 158.064,
+    "mean_tokens": 192096.0,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "delay": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "EV-AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "abstain": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "p95_wall_s": 142.17,
+    "mean_tokens": 117046.0,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "disk": {
+    "n": 5,
+    "AC@1": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "abstain": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "p95_wall_s": 164.376,
+    "mean_tokens": 127241.0,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 6,
+     "passed": 6,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "loss": {
+    "n": 5,
+    "AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "AC@3": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "abstain": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "p95_wall_s": 158.14600000000002,
+    "mean_tokens": 130085.2,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 20,
+     "passed": 17,
+     "failed_by_test": {
+      "exists": 1,
+      "in_window": 0,
+      "component": 3,
+      "direction": 0
+     }
+    }
+   },
+   "mem": {
+    "n": 5,
+    "AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "AC@3": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "EV-AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "abstain": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "p95_wall_s": 166.60399999999998,
+    "mean_tokens": 142231.2,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 0,
+     "passed": 0,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "socket": {
+    "n": 5,
+    "AC@1": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.03622316096978745,
+      0.6244717358814613
+     ]
+    },
+    "EV-AC@1": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "abstain": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "p95_wall_s": 209.70799999999997,
+    "mean_tokens": 113329.4,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 4,
+     "passed": 2,
+     "failed_by_test": {
+      "exists": 2,
+      "in_window": 0,
+      "component": 1,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "by_hop": {
+   "1": {
+    "n": 24,
+    "AC@1": {
+     "k": 3,
+     "n": 24,
+     "rate": 0.125,
+     "ci95": [
+      0.04344255039315584,
+      0.3100428814785757
+     ]
+    },
+    "AC@3": {
+     "k": 3,
+     "n": 24,
+     "rate": 0.125,
+     "ci95": [
+      0.04344255039315584,
+      0.3100428814785757
+     ]
+    },
+    "EV-AC@1": {
+     "k": 2,
+     "n": 24,
+     "rate": 0.08333333333333333,
+     "ci95": [
+      0.023158327842973503,
+      0.258492152014506
+     ]
+    },
+    "abstain": {
+     "k": 21,
+     "n": 24,
+     "rate": 0.875,
+     "ci95": [
+      0.6899571185214243,
+      0.9565574496068442
+     ]
+    },
+    "p95_wall_s": 168.98749999999998,
+    "mean_tokens": 142092.41666666666,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 22,
+     "passed": 20,
+     "failed_by_test": {
+      "exists": 2,
+      "in_window": 0,
+      "component": 1,
+      "direction": 0
+     }
+    }
+   },
+   "2": {
+    "n": 6,
+    "AC@1": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.16666666666666666,
+     "ci95": [
+      0.03005258587173032,
+      0.563509436563646
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.16666666666666666,
+     "ci95": [
+      0.03005258587173032,
+      0.563509436563646
+     ]
+    },
+    "EV-AC@1": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903430336530645
+     ]
+    },
+    "abstain": {
+     "k": 5,
+     "n": 6,
+     "rate": 0.8333333333333334,
+     "ci95": [
+      0.43649056343635395,
+      0.9699474141282697
+     ]
+    },
+    "p95_wall_s": 135.5575,
+    "mean_tokens": 116654.33333333333,
+    "mean_tool_calls": 11.0,
+    "citations": {
+     "n": 8,
+     "passed": 5,
+     "failed_by_test": {
+      "exists": 1,
+      "in_window": 0,
+      "component": 3,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "cases": [
+   {
+    "case_id": "re2-ob-0004",
+    "answer": "checkoutservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 59.75,
+    "input_tokens": 88683,
+    "output_tokens": 1935,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0006",
+    "answer": "emailservice",
+    "fault": "loss",
+    "hop": 2,
+    "top": [
+     "emailservice",
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 8,
+    "n_citations_passed": 5,
+    "failed_tests": {
+     "exists": 1,
+     "in_window": 0,
+     "component": 3,
+     "direction": 0
+    },
+    "wall_s": 34.1,
+    "input_tokens": 78003,
+    "output_tokens": 1158,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0014",
+    "answer": "currencyservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 64.49,
+    "input_tokens": 100764,
+    "output_tokens": 2327,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0021",
+    "answer": "checkoutservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 50.83,
+    "input_tokens": 97421,
+    "output_tokens": 1513,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0029",
+    "answer": "currencyservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 154.1,
+    "input_tokens": 255354,
+    "output_tokens": 5775,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0032",
+    "answer": "emailservice",
+    "fault": "mem",
+    "hop": 2,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 63.07,
+    "input_tokens": 90521,
+    "output_tokens": 2294,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0034",
+    "answer": "productcatalogservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 155.96,
+    "input_tokens": 143413,
+    "output_tokens": 5266,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0039",
+    "answer": "checkoutservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 61.64,
+    "input_tokens": 99319,
+    "output_tokens": 2208,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0040",
+    "answer": "productcatalogservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 164.78,
+    "input_tokens": 168315,
+    "output_tokens": 5874,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0041",
+    "answer": "productcatalogservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 245.52,
+    "input_tokens": 209558,
+    "output_tokens": 9882,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0042",
+    "answer": "productcatalogservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 56.83,
+    "input_tokens": 98552,
+    "output_tokens": 2004,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0043",
+    "answer": "productcatalogservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "productcatalogservice",
+     "recommendationservice",
+     "frontend"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 12,
+    "n_citations_passed": 12,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 36.36,
+    "input_tokens": 77862,
+    "output_tokens": 1325,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0046",
+    "answer": "emailservice",
+    "fault": "cpu",
+    "hop": 2,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 158.59,
+    "input_tokens": 207852,
+    "output_tokens": 6164,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0047",
+    "answer": "currencyservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 158.18,
+    "input_tokens": 193999,
+    "output_tokens": 5830,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0048",
+    "answer": "recommendationservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 51.91,
+    "input_tokens": 97658,
+    "output_tokens": 1775,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0050",
+    "answer": "emailservice",
+    "fault": "socket",
+    "hop": 2,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 66.46,
+    "input_tokens": 110580,
+    "output_tokens": 2381,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0051",
+    "answer": "currencyservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 162.76,
+    "input_tokens": 183319,
+    "output_tokens": 6426,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0055",
+    "answer": "productcatalogservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 169.73,
+    "input_tokens": 154169,
+    "output_tokens": 6264,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0058",
+    "answer": "checkoutservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 161.59,
+    "input_tokens": 182259,
+    "output_tokens": 6236,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0061",
+    "answer": "currencyservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 147.54,
+    "input_tokens": 273252,
+    "output_tokens": 5739,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0062",
+    "answer": "recommendationservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 55.38,
+    "input_tokens": 93275,
+    "output_tokens": 1950,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0065",
+    "answer": "emailservice",
+    "fault": "delay",
+    "hop": 2,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 59.93,
+    "input_tokens": 95736,
+    "output_tokens": 2127,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0069",
+    "answer": "recommendationservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 158.01,
+    "input_tokens": 184446,
+    "output_tokens": 6276,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0071",
+    "answer": "recommendationservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 46.64,
+    "input_tokens": 99262,
+    "output_tokens": 1622,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0077",
+    "answer": "checkoutservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 4,
+    "n_citations_passed": 2,
+    "failed_tests": {
+     "exists": 2,
+     "in_window": 0,
+     "component": 1,
+     "direction": 0
+    },
+    "wall_s": 23.41,
+    "input_tokens": 63440,
+    "output_tokens": 648,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0078",
+    "answer": "recommendationservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 50.82,
+    "input_tokens": 96107,
+    "output_tokens": 1738,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0079",
+    "answer": "currencyservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 27.95,
+    "input_tokens": 68734,
+    "output_tokens": 540,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0082",
+    "answer": "emailservice",
+    "fault": "disk",
+    "hop": 2,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 63.45,
+    "input_tokens": 100846,
+    "output_tokens": 2264,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0085",
+    "answer": "recommendationservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": true,
+    "n_citations": 0,
+    "n_citations_passed": 0,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 154.58,
+    "input_tokens": 222247,
+    "output_tokens": 5929,
+    "tool_calls": 11
+   },
+   {
+    "case_id": "re2-ob-0086",
+    "answer": "checkoutservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "checkoutservice",
+     "redis"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 6,
+    "n_citations_passed": 6,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 31.67,
+    "input_tokens": 68675,
+    "output_tokens": 1053,
+    "tool_calls": 11
+   }
+  ],
+  "vs_baro_ac1": {
+   "a_only": 3,
+   "b_only": 3,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.1721432329600978,
+    0.1721432329600978
+   ]
+  }
+ },
+ "_pairs": [
+  {
+   "a": "react_checker",
+   "b": "b2",
+   "attr": "ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.0681102548342869,
+    0.06811025483428691
+   ]
+  },
+  {
+   "a": "react_checker",
+   "b": "b2",
+   "attr": "ev_ac1",
+   "a_only": 16,
+   "b_only": 0,
+   "n": 30,
+   "p_value": 3.0517578125e-05,
+   "diff": 0.5333333333333334,
+   "ci95": [
+    0.32594052573375476,
+    0.6700779806744348
+   ]
+  }
+ ]
 }

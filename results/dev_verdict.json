@@ -1,0 +1,55 @@
+{
+ "split": "dev",
+ "rules": [
+  {
+   "id": "R1",
+   "status": "pending (run missing)",
+   "sentence": "R1 (full vs B2, EV-AC@1): pending (run missing)."
+  },
+  {
+   "id": "R2",
+   "status": "pending (run missing)",
+   "sentence": "R2 (full vs react_checker, AC@1): pending (run missing)."
+  },
+  {
+   "id": "C1_b2",
+   "status": "reported",
+   "ev_ac1": {
+    "only_a": 16,
+    "only_b": 0,
+    "n": 30,
+    "diff": 0.5333333333333334,
+    "ci95": [
+     0.32594052573375476,
+     0.6700779806744348
+    ],
+    "p_value": 3.0517578125e-05
+   },
+   "ac1": {
+    "only_a": 0,
+    "only_b": 0,
+    "n": 30,
+    "diff": 0.0,
+    "ci95": [
+     -0.0681102548342869,
+     0.06811025483428691
+    ],
+    "p_value": 1.0
+   },
+   "ac1_not_lowered": true,
+   "sentence": "C1 (react_checker vs B2, EV-AC@1): react_checker right alone 16, B2 right alone 0; diff +0.533, Newcombe 95% CI [0.326, 0.670], exact McNemar p = 0.000, n = 30. AC@1 not lowered (wins - losses = +0)."
+  },
+  {
+   "id": "C1_b2c",
+   "status": "pending (run missing)",
+   "sentence": "C1 (react_checker vs B2-cite): pending (run missing)."
+  }
+ ],
+ "guards": [],
+ "sentences": [
+  "R1 (full vs B2, EV-AC@1): pending (run missing).",
+  "R2 (full vs react_checker, AC@1): pending (run missing).",
+  "C1 (react_checker vs B2, EV-AC@1): react_checker right alone 16, B2 right alone 0; diff +0.533, Newcombe 95% CI [0.326, 0.670], exact McNemar p = 0.000, n = 30. AC@1 not lowered (wins - losses = +0).",
+  "C1 (react_checker vs B2-cite): pending (run missing)."
+ ]
+}
