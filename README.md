@@ -19,8 +19,20 @@ scorer: AC@1, AC@3, EV-AC@1 (top-1 correct AND all its citations pass), Wilson 9
 | Method | What it is |
 | --- | --- |
 | BARO | RCAEval's reference statistical method (metrics only) |
+| Multi-source BARO | BARO on metrics plus log and trace time series, windowed as in RCAEval's `main.py` |
 | B2 · plain ReAct | ADK `LlmAgent` with the four tools, structured output, no graph, no checker |
+| B2-cite | B2 with a prompt and output schema that require at least one citation per candidate, no checker |
 | ReAct + checker | B2 plus the checker in the loop: one retry with its feedback, then "insufficient evidence" |
+| Full agent | ReAct + checker plus `get_neighbors` over the service call graph |
+
+## Registration, freeze and results
+
+- Claims and decision rules, registered before the full agent ran: [`prereg/2026-12-04-claims-and-decision-rules.md`](prereg/2026-12-04-claims-and-decision-rules.md).
+- Code freeze: tag `freeze-2026-12-04`, details in [`splits/FROZEN`](splits/FROZEN). One model for every method: `gemini-3.1-flash-lite`, temperature 0.
+- Dev results: [`results/dev_baseline.md`](results/dev_baseline.md); rules applied mechanically: [`results/dev_verdict.md`](results/dev_verdict.md) (`scripts/verdict.py`).
+- BARO configuration check against RCAEval's own pipeline: [`results/baro_check.md`](results/baro_check.md).
+- Checker stress test (planted errors, threshold sweep): [`results/checker_stress.md`](results/checker_stress.md).
+- LLM runs go through `scripts/run_queue.sh <method> <split>`, which holds one lock and retries provider errors without changing the model.
 
 ## Reproduce
 
@@ -44,7 +56,7 @@ VLLM_API_BASE=http://127.0.0.1:8000/v1 .venv/bin/python scripts/run_method.py --
 .venv/bin/pytest -q
 ```
 
-The test split (`splits/test.txt`, sealed by `splits/test.sha256`) stays closed until the code freeze; `run_method.py --split test` refuses to run without `splits/FROZEN`.
+The test split (`splits/test.txt`, sealed by `splits/test.sha256`) stayed closed until the code freeze; `run_method.py --split test` refuses to run without `splits/FROZEN`, which was written at the freeze.
 
 ## Layout
 

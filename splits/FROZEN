@@ -1,0 +1,19 @@
+Code freeze: 2026-12-04 (KST), before any test-split run.
+Code at freeze: commit 8c2a30a plus this file (tag freeze-2026-12-04).
+Registration: prereg/2026-12-04-claims-and-decision-rules.md (commit a2330db).
+
+Frozen configuration (from the registration, section 4):
+- model for every LLM method: gemini-3.1-flash-lite (stable "3.1-flash-lite-05-2026"; served version recorded per run), temperature 0
+- prompts: react-v1 (b2, react_checker), react-v1-cite (b2_cite), graph-v1 (full)
+- tools: results <= 6,000 characters; <= 15 tool calls per incident; max_llm_calls 40
+- checker: exists, in_window, component, direction (10% threshold); one retry with feedback, then "insufficient evidence"
+- graph: calls edges from *_ADDR env vars in the Online Boutique v0.9.0 manifest
+- non-LLM baselines: baro, mmbaro (RCAEval 1.12.3)
+- no model, prompt or setting changes after the test runs start
+
+How to run (one LLM job at a time, provider errors retried, model never switched):
+  scripts/run_queue.sh <method> <split> [extra run_method args]
+  e.g. scripts/run_queue.sh full test
+  env: MAX_PASSES (default 12), SLEEP_S (default 900), EVRCA_CREDENTIALS
+
+The test split may now run.
