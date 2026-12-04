@@ -3682,6 +3682,1251 @@
    ]
   }
  },
+ "b2_cite/gemini-3.1-flash-lite": {
+  "summary": {
+   "n": 30,
+   "AC@1": {
+    "k": 24,
+    "n": 30,
+    "rate": 0.8,
+    "ci95": [
+     0.6269395261897256,
+     0.9049502189759876
+    ]
+   },
+   "AC@3": {
+    "k": 29,
+    "n": 30,
+    "rate": 0.9666666666666667,
+    "ci95": [
+     0.8332924860304112,
+     0.9940915620051425
+    ]
+   },
+   "EV-AC@1": {
+    "k": 23,
+    "n": 30,
+    "rate": 0.7666666666666667,
+    "ci95": [
+     0.5907132766967574,
+     0.8820776078949878
+    ]
+   },
+   "abstain": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.113517091390478
+    ]
+   },
+   "p95_wall_s": 320.89899999999943,
+   "mean_tokens": 23506.866666666665,
+   "mean_tool_calls": 5.2,
+   "citations": {
+    "n": 90,
+    "passed": 89,
+    "failed_by_test": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 1,
+     "direction": 0
+    }
+   }
+  },
+  "skipped": [],
+  "by_fault": {
+   "cpu": {
+    "n": 5,
+    "AC@1": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 160.76599999999996,
+    "mean_tokens": 21252.0,
+    "mean_tool_calls": 4.8,
+    "citations": {
+     "n": 16,
+     "passed": 16,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "delay": {
+    "n": 5,
+    "AC@1": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176182311592533,
+      0.769280067791163
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 97.22999999999999,
+    "mean_tokens": 31495.0,
+    "mean_tool_calls": 6.6,
+    "citations": {
+     "n": 12,
+     "passed": 11,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 1,
+      "direction": 0
+     }
+    }
+   },
+   "disk": {
+    "n": 5,
+    "AC@1": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 96.642,
+    "mean_tokens": 21814.6,
+    "mean_tool_calls": 5.2,
+    "citations": {
+     "n": 16,
+     "passed": 16,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "loss": {
+    "n": 5,
+    "AC@1": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 98.366,
+    "mean_tokens": 22846.8,
+    "mean_tool_calls": 4.8,
+    "citations": {
+     "n": 15,
+     "passed": 15,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "mem": {
+    "n": 5,
+    "AC@1": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "AC@3": {
+     "k": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655085052479191,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 370.49399999999997,
+    "mean_tokens": 24090.0,
+    "mean_tool_calls": 5.4,
+    "citations": {
+     "n": 18,
+     "passed": 18,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "socket": {
+    "n": 5,
+    "AC@1": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "AC@3": {
+     "k": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755282641185388,
+      0.9637768390302125
+     ]
+    },
+    "EV-AC@1": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.23071993220883708,
+      0.8823817688407467
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 5,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.43449149475208104
+     ]
+    },
+    "p95_wall_s": 811.0519999999999,
+    "mean_tokens": 19542.8,
+    "mean_tool_calls": 4.4,
+    "citations": {
+     "n": 13,
+     "passed": 13,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "by_hop": {
+   "1": {
+    "n": 24,
+    "AC@1": {
+     "k": 18,
+     "n": 24,
+     "rate": 0.75,
+     "ci95": [
+      0.5510017468789357,
+      0.8800079652065766
+     ]
+    },
+    "AC@3": {
+     "k": 23,
+     "n": 24,
+     "rate": 0.9583333333333334,
+     "ci95": [
+      0.7975777375115778,
+      0.992606734645195
+     ]
+    },
+    "EV-AC@1": {
+     "k": 18,
+     "n": 24,
+     "rate": 0.75,
+     "ci95": [
+      0.5510017468789357,
+      0.8800079652065766
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ]
+    },
+    "p95_wall_s": 380.4129999999996,
+    "mean_tokens": 24623.958333333332,
+    "mean_tool_calls": 5.333333333333333,
+    "citations": {
+     "n": 72,
+     "passed": 72,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "2": {
+    "n": 6,
+    "AC@1": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6096569663469354,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6096569663469354,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 5,
+     "n": 6,
+     "rate": 0.8333333333333334,
+     "ci95": [
+      0.43649056343635395,
+      0.9699474141282697
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903430336530645
+     ]
+    },
+    "p95_wall_s": 93.565,
+    "mean_tokens": 19038.5,
+    "mean_tool_calls": 4.666666666666667,
+    "citations": {
+     "n": 18,
+     "passed": 17,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 1,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "cases": [
+   {
+    "case_id": "re2-ob-0004",
+    "answer": "checkoutservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "checkoutservice",
+     "redis"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 4,
+    "n_citations_passed": 4,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 69.07,
+    "input_tokens": 23028,
+    "output_tokens": 448,
+    "tool_calls": 5
+   },
+   {
+    "case_id": "re2-ob-0006",
+    "answer": "emailservice",
+    "fault": "loss",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 4,
+    "n_citations_passed": 4,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 93.75,
+    "input_tokens": 12884,
+    "output_tokens": 399,
+    "tool_calls": 3
+   },
+   {
+    "case_id": "re2-ob-0014",
+    "answer": "currencyservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 2,
+    "n_citations_passed": 2,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 99.05,
+    "input_tokens": 28100,
+    "output_tokens": 327,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0021",
+    "answer": "checkoutservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 211.79,
+    "input_tokens": 38655,
+    "output_tokens": 405,
+    "tool_calls": 8
+   },
+   {
+    "case_id": "re2-ob-0029",
+    "answer": "currencyservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 410.17,
+    "input_tokens": 26098,
+    "output_tokens": 386,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0032",
+    "answer": "emailservice",
+    "fault": "mem",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 93.01,
+    "input_tokens": 15270,
+    "output_tokens": 335,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0034",
+    "answer": "productcatalogservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "productcatalogservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 16.65,
+    "input_tokens": 15272,
+    "output_tokens": 321,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0039",
+    "answer": "checkoutservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 2,
+    "n_citations_passed": 2,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 48.4,
+    "input_tokens": 28524,
+    "output_tokens": 357,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0040",
+    "answer": "productcatalogservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "productcatalogservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 101.98,
+    "input_tokens": 15839,
+    "output_tokens": 367,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0041",
+    "answer": "productcatalogservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "productcatalogservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 117.12,
+    "input_tokens": 20148,
+    "output_tokens": 366,
+    "tool_calls": 5
+   },
+   {
+    "case_id": "re2-ob-0042",
+    "answer": "productcatalogservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 4,
+    "n_citations_passed": 4,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 89.95,
+    "input_tokens": 29791,
+    "output_tokens": 494,
+    "tool_calls": 7
+   },
+   {
+    "case_id": "re2-ob-0043",
+    "answer": "productcatalogservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "productcatalogservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 62.35,
+    "input_tokens": 19004,
+    "output_tokens": 385,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0046",
+    "answer": "emailservice",
+    "fault": "cpu",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 30.49,
+    "input_tokens": 20891,
+    "output_tokens": 371,
+    "tool_calls": 5
+   },
+   {
+    "case_id": "re2-ob-0047",
+    "answer": "currencyservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 99.52,
+    "input_tokens": 16281,
+    "output_tokens": 347,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0048",
+    "answer": "recommendationservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 40.36,
+    "input_tokens": 17912,
+    "output_tokens": 325,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0050",
+    "answer": "emailservice",
+    "fault": "socket",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 24.47,
+    "input_tokens": 11094,
+    "output_tokens": 294,
+    "tool_calls": 3
+   },
+   {
+    "case_id": "re2-ob-0051",
+    "answer": "currencyservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 26.63,
+    "input_tokens": 24653,
+    "output_tokens": 395,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0055",
+    "answer": "productcatalogservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 6,
+    "n_citations_passed": 6,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 95.78,
+    "input_tokens": 20721,
+    "output_tokens": 539,
+    "tool_calls": 5
+   },
+   {
+    "case_id": "re2-ob-0058",
+    "answer": "checkoutservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 2,
+    "n_citations_passed": 2,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 30.04,
+    "input_tokens": 39809,
+    "output_tokens": 380,
+    "tool_calls": 8
+   },
+   {
+    "case_id": "re2-ob-0061",
+    "answer": "currencyservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "currencyservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 28.83,
+    "input_tokens": 27174,
+    "output_tokens": 385,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0062",
+    "answer": "recommendationservice",
+    "fault": "delay",
+    "hop": 1,
+    "top": [
+     "redis",
+     "recommendationservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 2,
+    "n_citations_passed": 2,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 56.77,
+    "input_tokens": 31461,
+    "output_tokens": 363,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0065",
+    "answer": "emailservice",
+    "fault": "delay",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 2,
+    "n_citations_passed": 1,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 1,
+     "direction": 0
+    },
+    "wall_s": 35.74,
+    "input_tokens": 26426,
+    "output_tokens": 324,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0069",
+    "answer": "recommendationservice",
+    "fault": "loss",
+    "hop": 1,
+    "top": [
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 70.36,
+    "input_tokens": 35680,
+    "output_tokens": 373,
+    "tool_calls": 7
+   },
+   {
+    "case_id": "re2-ob-0071",
+    "answer": "recommendationservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 76.17,
+    "input_tokens": 12706,
+    "output_tokens": 319,
+    "tool_calls": 3
+   },
+   {
+    "case_id": "re2-ob-0077",
+    "answer": "checkoutservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis",
+     "checkoutservice"
+    ],
+    "ac1": false,
+    "ac3": true,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 974.52,
+    "input_tokens": 23130,
+    "output_tokens": 389,
+    "tool_calls": 5
+   },
+   {
+    "case_id": "re2-ob-0078",
+    "answer": "recommendationservice",
+    "fault": "mem",
+    "hop": 1,
+    "top": [
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 41.02,
+    "input_tokens": 17717,
+    "output_tokens": 324,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0079",
+    "answer": "currencyservice",
+    "fault": "socket",
+    "hop": 1,
+    "top": [
+     "redis"
+    ],
+    "ac1": false,
+    "ac3": false,
+    "ev_ac1": false,
+    "abstained": false,
+    "n_citations": 1,
+    "n_citations_passed": 1,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 157.18,
+    "input_tokens": 29002,
+    "output_tokens": 266,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0082",
+    "answer": "emailservice",
+    "fault": "disk",
+    "hop": 2,
+    "top": [
+     "emailservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 75.29,
+    "input_tokens": 25547,
+    "output_tokens": 396,
+    "tool_calls": 7
+   },
+   {
+    "case_id": "re2-ob-0085",
+    "answer": "recommendationservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "recommendationservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 183.69,
+    "input_tokens": 18047,
+    "output_tokens": 323,
+    "tool_calls": 4
+   },
+   {
+    "case_id": "re2-ob-0086",
+    "answer": "checkoutservice",
+    "fault": "disk",
+    "hop": 1,
+    "top": [
+     "checkoutservice",
+     "redis"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 4,
+    "n_citations_passed": 4,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 51.95,
+    "input_tokens": 23201,
+    "output_tokens": 438,
+    "tool_calls": 5
+   }
+  ],
+  "vs_baro_ac1": {
+   "a_only": 21,
+   "b_only": 1,
+   "n": 30,
+   "p_value": 1.0967254638671875e-05,
+   "diff": 0.6666666666666667,
+   "ci95": [
+    0.42284071341094775,
+    0.8018641889748289
+   ]
+  }
+ },
  "react_checker/gemini-3.1-flash-lite": {
   "summary": {
    "n": 30,
@@ -4925,6 +6170,450 @@
    ]
   }
  },
+ "full/gemini-3.1-flash-lite": {
+  "summary": {
+   "n": 2,
+   "AC@1": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.34237195288961925,
+     1.0
+    ]
+   },
+   "AC@3": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.34237195288961925,
+     1.0
+    ]
+   },
+   "EV-AC@1": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.34237195288961925,
+     1.0
+    ]
+   },
+   "abstain": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.6576280471103807
+    ]
+   },
+   "p95_wall_s": 95.0795,
+   "mean_tokens": 26508.0,
+   "mean_tool_calls": 5.0,
+   "citations": {
+    "n": 10,
+    "passed": 10,
+    "failed_by_test": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    }
+   }
+  },
+  "skipped": [
+   {
+    "case_id": "re2-ob-0014",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0021",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0029",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0032",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0034",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0039",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0040",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0041",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0042",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0043",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0046",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0047",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0048",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0050",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0051",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0055",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0058",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0061",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0062",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0065",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0069",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0071",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0077",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0078",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0079",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0082",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0085",
+    "kind": "bug"
+   },
+   {
+    "case_id": "re2-ob-0086",
+    "kind": "bug"
+   }
+  ],
+  "by_fault": {
+   "cpu": {
+    "n": 1,
+    "AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ]
+    },
+    "p95_wall_s": 97.19,
+    "mean_tokens": 35728.0,
+    "mean_tool_calls": 6.0,
+    "citations": {
+     "n": 3,
+     "passed": 3,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "loss": {
+    "n": 1,
+    "AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ]
+    },
+    "p95_wall_s": 54.98,
+    "mean_tokens": 17288.0,
+    "mean_tool_calls": 4.0,
+    "citations": {
+     "n": 7,
+     "passed": 7,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "by_hop": {
+   "1": {
+    "n": 1,
+    "AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ]
+    },
+    "p95_wall_s": 97.19,
+    "mean_tokens": 35728.0,
+    "mean_tool_calls": 6.0,
+    "citations": {
+     "n": 3,
+     "passed": 3,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   },
+   "2": {
+    "n": 1,
+    "AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "AC@3": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "EV-AC@1": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ]
+    },
+    "abstain": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ]
+    },
+    "p95_wall_s": 54.98,
+    "mean_tokens": 17288.0,
+    "mean_tool_calls": 4.0,
+    "citations": {
+     "n": 7,
+     "passed": 7,
+     "failed_by_test": {
+      "exists": 0,
+      "in_window": 0,
+      "component": 0,
+      "direction": 0
+     }
+    }
+   }
+  },
+  "cases": [
+   {
+    "case_id": "re2-ob-0004",
+    "answer": "checkoutservice",
+    "fault": "cpu",
+    "hop": 1,
+    "top": [
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 3,
+    "n_citations_passed": 3,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 97.19,
+    "input_tokens": 35232,
+    "output_tokens": 496,
+    "tool_calls": 6
+   },
+   {
+    "case_id": "re2-ob-0006",
+    "answer": "emailservice",
+    "fault": "loss",
+    "hop": 2,
+    "top": [
+     "emailservice",
+     "checkoutservice"
+    ],
+    "ac1": true,
+    "ac3": true,
+    "ev_ac1": true,
+    "abstained": false,
+    "n_citations": 7,
+    "n_citations_passed": 7,
+    "failed_tests": {
+     "exists": 0,
+     "in_window": 0,
+     "component": 0,
+     "direction": 0
+    },
+    "wall_s": 54.98,
+    "input_tokens": 16677,
+    "output_tokens": 611,
+    "tool_calls": 4
+   }
+  ],
+  "vs_baro_ac1": {
+   "a_only": 2,
+   "b_only": 0,
+   "n": 2,
+   "p_value": 0.5,
+   "diff": 1.0,
+   "ci95": [
+    0.06997349677956688,
+    1.0
+   ]
+  }
+ },
  "b2/hosted_vllm_qwen3-8b": {
   "summary": {
    "n": 30,
@@ -6142,6 +7831,90 @@
    "ci95": [
     0.32594052573375476,
     0.6700779806744348
+   ]
+  },
+  {
+   "a": "react_checker",
+   "b": "b2_cite",
+   "attr": "ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.0681102548342869,
+    0.06811025483428691
+   ]
+  },
+  {
+   "a": "react_checker",
+   "b": "b2_cite",
+   "attr": "ev_ac1",
+   "a_only": 1,
+   "b_only": 0,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.033333333333333326,
+   "ci95": [
+    -0.05072227383990116,
+    0.12553445974942573
+   ]
+  },
+  {
+   "a": "full",
+   "b": "react_checker",
+   "attr": "ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 2,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.6576280471103808,
+    0.6576280471103808
+   ]
+  },
+  {
+   "a": "full",
+   "b": "react_checker",
+   "attr": "ev_ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 2,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.6576280471103808,
+    0.6576280471103808
+   ]
+  },
+  {
+   "a": "full",
+   "b": "b2",
+   "attr": "ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 2,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.6576280471103808,
+    0.6576280471103808
+   ]
+  },
+  {
+   "a": "full",
+   "b": "b2",
+   "attr": "ev_ac1",
+   "a_only": 0,
+   "b_only": 0,
+   "n": 2,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "ci95": [
+    -0.6576280471103808,
+    0.6576280471103808
    ]
   }
  ]
