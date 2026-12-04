@@ -80,3 +80,12 @@ def test_empty_run_counts_as_missing():
     empty = {"summary": {"mean_tokens": None, "p95_wall_s": None, "EV-AC@1": None}, "cases": []}
     res = verdict.evaluate({RC: run([1] * 30), B2C: empty}, "dev")
     assert "pending" in rule(res, "C1_b2c")["status"]
+
+
+def test_incomplete_run_is_pending_not_scored():
+    full = run([1, 1])
+    full["skipped"] = [{"case_id": f"c{i}", "kind": "bug"} for i in range(2, 30)]
+    res = verdict.evaluate({FULL: full, RC: run([1] * 30), B2: run([1] * 30)}, "dev")
+    assert rule(res, "R1")["status"].startswith("pending")
+    assert rule(res, "R2")["status"].startswith("pending")
+    assert res["guards"] == []

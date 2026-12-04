@@ -11,7 +11,7 @@ from evrca.stats import mcnemar_exact, paired_diff_ci
 
 MODEL = "gemini-3.1-flash-lite"
 FULL, RC, B2, B2C = (f"{m}/{MODEL}" for m in ("full", "react_checker", "b2", "b2_cite"))
-PENDING = "pending (run missing)"
+PENDING = "pending (run missing or incomplete)"
 
 
 def paired(cases_a, cases_b, attr):
@@ -84,7 +84,9 @@ def c1_rules(data):
 
 
 def evaluate(data, split):
-    data = {k: v for k, v in data.items() if isinstance(v, dict) and v.get("cases")}   # empty runs count as missing
+    # empty runs and runs with unscored incidents (missing, api or bug errors) count as missing:
+    # a rule is never applied to a partial run
+    data = {k: v for k, v in data.items() if isinstance(v, dict) and v.get("cases") and not v.get("skipped")}
     rules, gl = [], []
     if FULL in data and B2 in data and split == "dev":
         s = paired(data[FULL]["cases"], data[B2]["cases"], "ev_ac1")

@@ -71,7 +71,8 @@ def _error_kind(e: Exception) -> str:
         return "limit"
     if type(e).__name__ == "ValidationError":   # the model's final answer did not fit RootCauseReport
         return "format"
-    return "api" if type(e).__module__.startswith(API_MODULES) else "bug"
+    # ADK wraps some client errors (e.g. 429 quota) in its own subclasses, so check the whole class chain
+    return "api" if any(k.__module__.startswith(API_MODULES) for k in type(e).__mro__) else "bug"
 
 
 async def run_case(case_dir, model_name: str, method: str = "b2", max_llm_calls: int = 40) -> dict:
