@@ -1,0 +1,862 @@
+{
+ "case_id": "re2-ob-0014",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "currencyservice",
+    "fault_type": "delay",
+    "citations": [
+     {
+      "evidence_id": "E5",
+      "component": "currencyservice",
+      "signal": "currencyservice_latency",
+      "direction": "up",
+      "timestamp": 1705702012
+     },
+     {
+      "evidence_id": "E29",
+      "component": "currencyservice",
+      "signal": "conversion request successful",
+      "direction": "down",
+      "timestamp": 1705702012
+     }
+    ],
+    "rationale": "The currencyservice shows a significant increase in latency and a decrease in successful conversion requests, which propagates to the checkoutservice and frontend."
+   },
+   {
+    "component": "checkoutservice",
+    "fault_type": "delay",
+    "citations": [
+     {
+      "evidence_id": "E2",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_latency",
+      "direction": "up",
+      "timestamp": 1705702012
+     },
+     {
+      "evidence_id": "E11",
+      "component": "checkoutservice",
+      "signal": "hipstershop.CheckoutService/PlaceOrder",
+      "direction": "up",
+      "timestamp": 1705702012
+     }
+    ],
+    "rationale": "The checkoutservice experiences increased latency in its PlaceOrder operation, which is directly caused by the latency in the currencyservice."
+   }
+  ],
+  "summary": "The currencyservice is experiencing a delay, which is causing increased latency in the checkoutservice and frontend. The root cause is the currencyservice, as it shows increased latency and decreased successful requests while its own resource metrics (CPU, memory) remain stable."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "currencyservice",
+     "fault_type": "delay",
+     "citations": [
+      {
+       "evidence_id": "E5",
+       "component": "currencyservice",
+       "signal": "currencyservice_latency",
+       "direction": "up",
+       "timestamp": 1705702012
+      },
+      {
+       "evidence_id": "E29",
+       "component": "currencyservice",
+       "signal": "conversion request successful",
+       "direction": "down",
+       "timestamp": 1705702012
+      }
+     ],
+     "rationale": "The currencyservice shows a significant increase in latency and a decrease in successful conversion requests, which propagates to the checkoutservice and frontend."
+    },
+    {
+     "component": "checkoutservice",
+     "fault_type": "delay",
+     "citations": [
+      {
+       "evidence_id": "E2",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_latency",
+       "direction": "up",
+       "timestamp": 1705702012
+      },
+      {
+       "evidence_id": "E11",
+       "component": "checkoutservice",
+       "signal": "hipstershop.CheckoutService/PlaceOrder",
+       "direction": "up",
+       "timestamp": 1705702012
+      }
+     ],
+     "rationale": "The checkoutservice experiences increased latency in its PlaceOrder operation, which is directly caused by the latency in the currencyservice."
+    }
+   ],
+   "summary": "The currencyservice is experiencing a delay, which is causing increased latency in the checkoutservice and frontend. The root cause is the currencyservice, as it shows increased latency and decreased successful requests while its own resource metrics (CPU, memory) remain stable."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 2583.7730416722575,
+   "after": 2354.2194302907133,
+   "direction": "flat",
+   "detail": {
+    "score": 26623.334
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.2248498473894199,
+   "after": 1.5718019845844577,
+   "direction": "up",
+   "detail": {
+    "score": 165.254
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.20391740827343333,
+   "after": 1.6150466194171529,
+   "direction": "up",
+   "detail": {
+    "score": 82.563
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 2977573.546666667,
+   "after": 2997029.546666667,
+   "direction": "flat",
+   "detail": {
+    "score": 32.0
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.05044522331131219,
+   "after": 0.21546513749458726,
+   "direction": "up",
+   "detail": {
+    "score": 27.4
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 46027298.13333333,
+   "after": 46034609.49333333,
+   "direction": "flat",
+   "detail": {
+    "score": 8.5
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_diskio",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 62551.62976840398,
+   "after": 84279.13127775087,
+   "direction": "up",
+   "detail": {
+    "score": 5.778
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_mem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 16527196.16,
+   "after": 17022580.053333335,
+   "direction": "flat",
+   "detail": {
+    "score": 5.0
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_latency",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.005218002099103693,
+   "after": 0.00527655784951758,
+   "direction": "flat",
+   "detail": {
+    "score": 4.493
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_mem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 10518016.0,
+   "after": 10597294.08,
+   "direction": "flat",
+   "detail": {
+    "score": 3.66
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 184.66740000000001,
+   "after": 1088.8776,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 65.9585,
+   "after": 208.6469,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.021,
+   "after": 0.02210000000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 4.2863999999999995,
+   "after": 4.461200000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 3.091,
+   "after": 3.1799999999999997,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 4.6996,
+   "after": 4.661600000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.PaymentService/Charge",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 6.183600000000001,
+   "after": 6.017200000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 5.226999999999999,
+   "after": 4.9388,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.grpc.health.v1.Health/Check",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.06920000000000003,
+   "after": 0.08620000000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/Convert",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.198,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/GetSupportedCurrencies",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.237,
+   "after": 0.233,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"USD\"",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 8.7,
+   "after": 10.2,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"CAD\"",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 7.2,
+   "after": 6.6,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"JPY\"",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 7.1,
+   "after": 5.8,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"EUR\"",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 7.3,
+   "after": 5.1,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "order confirmation email sent to \"someone@example.com\"",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 30.3,
+   "after": 27.7,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "payment went through (transaction_id: <id>)",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 30.3,
+   "after": 27.7,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E28",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "Getting supported currencies...",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 646.8,
+   "after": 469.8,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E29",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "conversion request successful",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 1712.1,
+   "after": 1265.5,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E30",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_cpu",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 32.18058551647099,
+   "after": 32.962274693468245,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E31",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_mem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 43933422.93333333,
+   "after": 44046062.93333333,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E32",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_diskio",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.0,
+   "after": 0.0,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E33",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_socket",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 4.0,
+   "after": 4.0,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E34",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_workload",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 78.51727,
+   "after": 69.88718666666668,
+   "direction": "down",
+   "detail": {}
+  },
+  {
+   "id": "E35",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 0.05044522331131219,
+   "after": 0.21546513749458726,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E36",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "frontend",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 157.1874,
+   "after": 2060.6643,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E37",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 188.0878,
+   "after": 1092.7268000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E38",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 45.990100000000005,
+   "after": 210.8024,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E39",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 54.74879999999999,
+   "after": 209.081,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E40",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CartService/AddItem",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 6.323200000000002,
+   "after": 6.076,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E41",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.AdService/GetAds",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 4.1688,
+   "after": 3.9448,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E42",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 4.160800000000001,
+   "after": 3.8676,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E43",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705701412,
+   "t_end": 1705702612,
+   "before": 9.661,
+   "after": 8.98,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.78,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 4.87,
+   "tool": "get_traces",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 9.61,
+   "tool": "get_traces",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 15.59,
+   "tool": "get_logs",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 23.38,
+   "tool": "get_logs",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 24.83,
+   "tool": "query_metrics",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 26.58,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "currencyservice"
+   }
+  },
+  {
+   "t": 27.73,
+   "tool": "get_traces",
+   "args": {
+    "service": "frontend"
+   }
+  },
+  {
+   "t": 30.86,
+   "tool": "set_model_response",
+   "args": {
+    "status": "diagnosed",
+    "summary": "The currencyservice is experiencing a delay, which is causing increased latency in the checkoutservice and frontend. The root cause is the currencyservice, as it shows increased latency and decreased successful requests while its own resource metrics (CPU, memory) remain stable.",
+    "candidates": [
+     {
+      "rationale": "The currencyservice shows a significant increase in latency and a decrease in successful conversion requests, which propagates to the checkoutservice and frontend.",
+      "fault_type": "delay",
+      "citations": [
+       {
+        "signal": "currencyservice_latency",
+        "direction": "up",
+        "timestamp": 1705702012,
+        "component": "currencyservice",
+        "evidence_id": "E5"
+       },
+       {
+        "evidence_id": "E29",
+        "component": "currencyservice",
+        "direction": "down",
+        "signal": "conversion request successful",
+        "timestamp": 1705702012
+       }
+      ],
+      "component": "currencyservice"
+     },
+     {
+      "rationale": "The checkoutservice experiences increased latency in its PlaceOrder operation, which is directly caused by the latency in the currencyservice.",
+      "fault_type": "delay",
+      "component": "checkoutservice",
+      "citations": [
+       {
+        "timestamp": 1705702012,
+        "signal": "checkoutservice_latency",
+        "direction": "up",
+        "evidence_id": "E2",
+        "component": "checkoutservice"
+       },
+       {
+        "signal": "hipstershop.CheckoutService/PlaceOrder",
+        "timestamp": 1705702012,
+        "direction": "up",
+        "evidence_id": "E11",
+        "component": "checkoutservice"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 40495,
+  "output_tokens": 520,
+  "llm_calls": 9,
+  "tool_calls": 8,
+  "wall_s": 30.99
+ },
+ "error": null
+}

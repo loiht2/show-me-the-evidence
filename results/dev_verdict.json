@@ -3,13 +3,34 @@
  "rules": [
   {
    "id": "R1",
-   "status": "pending (run missing or incomplete)",
-   "sentence": "R1 (full vs B2, EV-AC@1): pending (run missing or incomplete)."
+   "status": "met",
+   "only_a": 18,
+   "only_b": 1,
+   "n": 30,
+   "diff": 0.5666666666666667,
+   "ci95": [
+    0.32976705624441716,
+    0.7173987389315927
+   ],
+   "p_value": 7.62939453125e-05,
+   "only_a_name": "full",
+   "only_b_name": "b2",
+   "sentence": "R1 (full vs B2, EV-AC@1): wins 18, losses 1, net +17 (needs +2): met; diff +0.567, Newcombe 95% CI [0.330, 0.717], exact McNemar p = 0.000, n = 30."
   },
   {
    "id": "R2",
-   "status": "pending (run missing or incomplete)",
-   "sentence": "R2 (full vs react_checker, AC@1): pending (run missing or incomplete)."
+   "status": "not met",
+   "ci_contains_zero": true,
+   "only_a": 3,
+   "only_b": 2,
+   "n": 30,
+   "diff": 0.033333333333333326,
+   "ci95": [
+    -0.12063638640478816,
+    0.18893855543575747
+   ],
+   "p_value": 1.0,
+   "sentence": "R2 (full vs react_checker, AC@1): wins 3, losses 2, net +1 (needs +2): count not met; diff +0.033, Newcombe 95% CI [-0.121, 0.189], exact McNemar p = 1.000, n = 30. The interval contains 0: graph effect not detectable on dev."
   },
   {
    "id": "C1_b2",
@@ -68,11 +89,30 @@
    "sentence": "C1 (react_checker vs B2-cite, EV-AC@1): react_checker right alone 1, B2-cite right alone 0; diff +0.033, Newcombe 95% CI [-0.051, 0.126], exact McNemar p = 1.000, n = 30. AC@1 not lowered (wins - losses = +0)."
   }
  ],
- "guards": [],
+ "guards": [
+  {
+   "name": "EV-AC@1",
+   "status": "pass",
+   "detail": "full 25 vs react_checker 24 (tolerance 1)"
+  },
+  {
+   "name": "mean tokens",
+   "status": "pass",
+   "detail": "full 32,656 vs 2 x react_checker 54,641"
+  },
+  {
+   "name": "p95 time",
+   "status": "pass",
+   "detail": "full 119.2 s (cap 300 s)"
+  }
+ ],
  "sentences": [
-  "R1 (full vs B2, EV-AC@1): pending (run missing or incomplete).",
-  "R2 (full vs react_checker, AC@1): pending (run missing or incomplete).",
+  "R1 (full vs B2, EV-AC@1): wins 18, losses 1, net +17 (needs +2): met; diff +0.567, Newcombe 95% CI [0.330, 0.717], exact McNemar p = 0.000, n = 30.",
+  "R2 (full vs react_checker, AC@1): wins 3, losses 2, net +1 (needs +2): count not met; diff +0.033, Newcombe 95% CI [-0.121, 0.189], exact McNemar p = 1.000, n = 30. The interval contains 0: graph effect not detectable on dev.",
   "C1 (react_checker vs B2, EV-AC@1): react_checker right alone 16, B2 right alone 0; diff +0.533, Newcombe 95% CI [0.326, 0.670], exact McNemar p = 0.000, n = 30. AC@1 not lowered (wins - losses = +0).",
-  "C1 (react_checker vs B2-cite, EV-AC@1): react_checker right alone 1, B2-cite right alone 0; diff +0.033, Newcombe 95% CI [-0.051, 0.126], exact McNemar p = 1.000, n = 30. AC@1 not lowered (wins - losses = +0)."
+  "C1 (react_checker vs B2-cite, EV-AC@1): react_checker right alone 1, B2-cite right alone 0; diff +0.033, Newcombe 95% CI [-0.051, 0.126], exact McNemar p = 1.000, n = 30. AC@1 not lowered (wins - losses = +0).",
+  "Guard EV-AC@1: pass (full 25 vs react_checker 24 (tolerance 1)).",
+  "Guard mean tokens: pass (full 32,656 vs 2 x react_checker 54,641).",
+  "Guard p95 time: pass (full 119.2 s (cap 300 s))."
  ]
 }

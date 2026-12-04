@@ -1,0 +1,598 @@
+{
+ "case_id": "re2-ob-0085",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "recommendationservice",
+    "fault_type": "cpu",
+    "citations": [
+     {
+      "evidence_id": "E3",
+      "component": "recommendationservice",
+      "signal": "recommendationservice_cpu",
+      "direction": "up",
+      "timestamp": 1705345765
+     },
+     {
+      "evidence_id": "E2",
+      "component": "recommendationservice",
+      "signal": "recommendationservice_latency",
+      "direction": "up",
+      "timestamp": 1705345765
+     },
+     {
+      "evidence_id": "E4",
+      "component": "recommendationservice",
+      "signal": "recommendationservice_mem",
+      "direction": "up",
+      "timestamp": 1705345765
+     }
+    ],
+    "rationale": "The recommendationservice shows significant increases in CPU, memory, and latency, while its dependency (productcatalogservice) remains stable, indicating the issue is internal to the recommendationservice."
+   }
+  ],
+  "summary": "The recommendationservice is experiencing high CPU and memory usage, leading to increased latency in its operations. The issue is isolated to this service as its dependencies are performing normally."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "recommendationservice",
+     "fault_type": "cpu",
+     "citations": [],
+     "rationale": "The recommendationservice shows significant increases in CPU, memory, and latency, while its dependency (productcatalogservice) remains stable, indicating the issue is internal to the recommendationservice."
+    }
+   ],
+   "summary": "The recommendationservice is experiencing high CPU and memory usage, leading to increased latency in its operations. The issue is isolated to this service as its dependencies are performing normally."
+  },
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "recommendationservice",
+     "fault_type": "cpu",
+     "citations": [
+      {
+       "evidence_id": "E3",
+       "component": "recommendationservice",
+       "signal": "recommendationservice_cpu",
+       "direction": "up",
+       "timestamp": 1705345765
+      },
+      {
+       "evidence_id": "E2",
+       "component": "recommendationservice",
+       "signal": "recommendationservice_latency",
+       "direction": "up",
+       "timestamp": 1705345765
+      },
+      {
+       "evidence_id": "E4",
+       "component": "recommendationservice",
+       "signal": "recommendationservice_mem",
+       "direction": "up",
+       "timestamp": 1705345765
+      }
+     ],
+     "rationale": "The recommendationservice shows significant increases in CPU, memory, and latency, while its dependency (productcatalogservice) remains stable, indicating the issue is internal to the recommendationservice."
+    }
+   ],
+   "summary": "The recommendationservice is experiencing high CPU and memory usage, leading to increased latency in its operations. The issue is isolated to this service as its dependencies are performing normally."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 4193.32399423699,
+   "after": 3998.7570354867394,
+   "direction": "flat",
+   "detail": {
+    "score": 35861.012
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.009611024129431869,
+   "after": 0.09244328688920103,
+   "direction": "up",
+   "detail": {
+    "score": 956.081
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_cpu",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 2.4325422492763944,
+   "after": 18.372254709037,
+   "direction": "up",
+   "detail": {
+    "score": 113.613
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 44370459.306666665,
+   "after": 50842125.653333336,
+   "direction": "up",
+   "detail": {
+    "score": 31.698
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.005041892290937328,
+   "after": 0.004891306195314105,
+   "direction": "flat",
+   "detail": {
+    "score": 10.113
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.10158153586616846,
+   "after": 0.10056919724882027,
+   "direction": "flat",
+   "detail": {
+    "score": 8.826
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_mem",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 50252322.13333333,
+   "after": 50307160.74666667,
+   "direction": "flat",
+   "detail": {
+    "score": 7.55
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_diskio",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 62122.560981138675,
+   "after": 70692.87072762422,
+   "direction": "up",
+   "detail": {
+    "score": 5.948
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_mem",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 10281943.04,
+   "after": 10426791.253333334,
+   "direction": "flat",
+   "detail": {
+    "score": 3.889
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_mem",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 15309052.586666666,
+   "after": 15633626.453333333,
+   "direction": "flat",
+   "detail": {
+    "score": 2.783
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 3.9269000000000007,
+   "after": 86.4338,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 4.525,
+   "after": 88.31060000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.05619999999999999,
+   "after": 0.065,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 10.0411,
+   "after": 10.533900000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.018,
+   "after": 0.018,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.016,
+   "after": 0.015,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.016,
+   "after": 0.015,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['L<n>ECAV<n>KIM', '<n>PUK<n>V<n>EV<n>', '<n>VCHSJNUP', 'LS<n>PSXUNUM', '<n>YMWWN<n>N<n>O']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['L<n>ECAV<n>KIM', 'OLJCESPC<n>Z', '<n>E<n>ZMYYFZ', 'LS<n>PSXUNUM', '<n>YMWWN<n>N<n>O']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['LS<n>PSXUNUM', '<n>E<n>ZMYYFZ', '<n>PUK<n>V<n>EV<n>', 'OLJCESPC<n>Z', 'L<n>ECAV<n>KIM']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['OLJCESPC<n>Z', '<n>E<n>ZMYYFZ', '<n>PUK<n>V<n>EV<n>', '<n>SIQT<n>TOJO', '<n>YMWWN<n>N<n>O']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.1,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>VCHSJNUP', 'LS<n>PSXUNUM', 'OLJCESPC<n>Z', '<n>ZYFJ<n>GM<n>N', '<n>PUK<n>V<n>EV<n>']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>YMWWN<n>N<n>O', 'L<n>ECAV<n>KIM', 'LS<n>PSXUNUM']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.1,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>YMWWN<n>N<n>O', 'LS<n>PSXUNUM', '<n>PUK<n>V<n>EV<n>', 'L<n>ECAV<n>KIM', '<n>VCHSJNUP']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.1,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>E<n>ZMYYFZ', '<n>PUK<n>V<n>EV<n>', '<n>VCHSJNUP', 'OLJCESPC<n>Z', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.3,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>E<n>ZMYYFZ', '<n>PUK<n>V<n>EV<n>', 'LS<n>PSXUNUM', '<n>VCHSJNUP', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.3,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>E<n>ZMYYFZ', '<n>VCHSJNUP', '<n>SIQT<n>TOJO', 'LS<n>PSXUNUM', '<n>YMWWN<n>N<n>O']",
+   "t_start": 1705345165,
+   "t_end": 1705346365,
+   "before": 0.0,
+   "after": 0.3,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 0.93,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 2.03,
+   "tool": "get_traces",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 76.2,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "recommendationservice"
+   }
+  },
+  {
+   "t": 77.62,
+   "tool": "get_traces",
+   "args": {
+    "service": "productcatalogservice"
+   }
+  },
+  {
+   "t": 79.2,
+   "tool": "get_logs",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 82.38,
+   "tool": "set_model_response",
+   "args": {
+    "status": "diagnosed",
+    "summary": "The recommendationservice is experiencing high CPU and memory usage, leading to increased latency in its operations. The issue is isolated to this service as its dependencies are performing normally.",
+    "candidates": [
+     {
+      "fault_type": "cpu",
+      "component": "recommendationservice",
+      "rationale": "The recommendationservice shows significant increases in CPU, memory, and latency, while its dependency (productcatalogservice) remains stable, indicating the issue is internal to the recommendationservice."
+     }
+    ]
+   }
+  },
+  {
+   "t": 83.78,
+   "tool": "set_model_response",
+   "args": {
+    "summary": "The recommendationservice is experiencing high CPU and memory usage, leading to increased latency in its operations. The issue is isolated to this service as its dependencies are performing normally.",
+    "status": "diagnosed",
+    "candidates": [
+     {
+      "fault_type": "cpu",
+      "component": "recommendationservice",
+      "rationale": "The recommendationservice shows significant increases in CPU, memory, and latency, while its dependency (productcatalogservice) remains stable, indicating the issue is internal to the recommendationservice.",
+      "citations": [
+       {
+        "evidence_id": "E3",
+        "direction": "up",
+        "timestamp": 1705345765,
+        "signal": "recommendationservice_cpu",
+        "component": "recommendationservice"
+       },
+       {
+        "timestamp": 1705345765,
+        "evidence_id": "E2",
+        "signal": "recommendationservice_latency",
+        "direction": "up",
+        "component": "recommendationservice"
+       },
+       {
+        "direction": "up",
+        "signal": "recommendationservice_mem",
+        "timestamp": 1705345765,
+        "evidence_id": "E4",
+        "component": "recommendationservice"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 26971,
+  "output_tokens": 468,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "wall_s": 83.8
+ },
+ "error": null
+}
