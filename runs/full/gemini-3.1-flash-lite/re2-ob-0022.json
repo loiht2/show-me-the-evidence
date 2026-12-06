@@ -1,0 +1,563 @@
+{
+ "case_id": "re2-ob-0022",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "productcatalogservice",
+    "fault_type": "cpu",
+    "citations": [
+     {
+      "evidence_id": "E1",
+      "component": "productcatalogservice",
+      "signal": "productcatalogservice_latency",
+      "direction": "up",
+      "timestamp": 1705491651
+     },
+     {
+      "evidence_id": "E8",
+      "component": "productcatalogservice",
+      "signal": "productcatalogservice_mem",
+      "direction": "up",
+      "timestamp": 1705491651
+     },
+     {
+      "evidence_id": "E9",
+      "component": "productcatalogservice",
+      "signal": "productcatalogservice_cpu",
+      "direction": "up",
+      "timestamp": 1705491651
+     }
+    ],
+    "rationale": "The productcatalogservice shows significant increases in CPU, memory, and latency, and it is a dependency for the services experiencing high latency (frontend, recommendationservice)."
+   }
+  ],
+  "summary": "The productcatalogservice is experiencing high CPU and memory usage, which is causing increased latency in its own operations and cascading latency in services that depend on it, such as the frontend and recommendationservice. The root cause is likely a resource exhaustion issue within the productcatalogservice."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "productcatalogservice",
+     "fault_type": "cpu",
+     "citations": [
+      {
+       "evidence_id": "E1",
+       "component": "productcatalogservice",
+       "signal": "productcatalogservice_latency",
+       "direction": "up",
+       "timestamp": 1705491651
+      },
+      {
+       "evidence_id": "E8",
+       "component": "productcatalogservice",
+       "signal": "productcatalogservice_mem",
+       "direction": "up",
+       "timestamp": 1705491651
+      },
+      {
+       "evidence_id": "E9",
+       "component": "productcatalogservice",
+       "signal": "productcatalogservice_cpu",
+       "direction": "up",
+       "timestamp": 1705491651
+      }
+     ],
+     "rationale": "The productcatalogservice shows significant increases in CPU, memory, and latency, and it is a dependency for the services experiencing high latency (frontend, recommendationservice)."
+    }
+   ],
+   "summary": "The productcatalogservice is experiencing high CPU and memory usage, which is causing increased latency in its own operations and cascading latency in services that depend on it, such as the frontend and recommendationservice. The root cause is likely a resource exhaustion issue within the productcatalogservice."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.004408078675441288,
+   "after": 0.303119573378765,
+   "direction": "up",
+   "detail": {
+    "score": 47178.393
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 4325.069687074938,
+   "after": 3285.283146956583,
+   "direction": "down",
+   "detail": {
+    "score": 35481.635
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.009590447002638669,
+   "after": 0.8622712512027535,
+   "direction": "up",
+   "detail": {
+    "score": 16311.318
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.004762601606285428,
+   "after": 0.021046410553294814,
+   "direction": "up",
+   "detail": {
+    "score": 6599.34
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.21514736750528735,
+   "after": 1.5532256819569321,
+   "direction": "up",
+   "detail": {
+    "score": 272.112
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.00461631413119731,
+   "after": 0.008824794832615107,
+   "direction": "up",
+   "detail": {
+    "score": 245.664
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.17636183645698159,
+   "after": 2.4121754945850196,
+   "direction": "up",
+   "detail": {
+    "score": 213.515
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_mem",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 10789300.906666666,
+   "after": 114423104.85333334,
+   "direction": "up",
+   "detail": {
+    "score": 209.486
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_cpu",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 3.7260340197660646,
+   "after": 18.128719329301443,
+   "direction": "up",
+   "detail": {
+    "score": 84.023
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 2979764.9066666667,
+   "after": 2983150.933333333,
+   "direction": "flat",
+   "detail": {
+    "score": 33.0
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 12.79,
+   "after": 113.76760000000002,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.021,
+   "after": 0.02,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.02,
+   "after": 0.019,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.0215,
+   "after": 0.01880000000000001,
+   "direction": "down",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 3.66,
+   "after": 1696.4865,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 9.2034,
+   "after": 1021.0652000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 3.1824000000000012,
+   "after": 116.63040000000048,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "frontend",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 133.475,
+   "after": 2424.063,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 141.77829999999992,
+   "after": 2131.623,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.AdService/GetAds",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 3.803800000000001,
+   "after": 12.654,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_errors",
+   "component": "frontend",
+   "signal": "hipstershop.AdService/GetAds",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.0,
+   "after": 0.0031635558367605187,
+   "direction": "up",
+   "detail": {
+    "unit": "error fraction"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 33.538999999999994,
+   "after": 84.93669999999999,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 5.211,
+   "after": 11.244400000000002,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 4.057600000000002,
+   "after": 937.4643000000008,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 4.7229,
+   "after": 938.1367000000008,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705491051,
+   "t_end": 1705492251,
+   "before": 0.069,
+   "after": 0.06890000000000002,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 2.03,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 4.32,
+   "tool": "get_traces",
+   "args": {
+    "service": "productcatalogservice"
+   }
+  },
+  {
+   "t": 8.54,
+   "tool": "get_logs",
+   "args": {
+    "service": "productcatalogservice"
+   }
+  },
+  {
+   "t": 16.52,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "productcatalogservice"
+   }
+  },
+  {
+   "t": 17.74,
+   "tool": "get_traces",
+   "args": {
+    "service": "frontend"
+   }
+  },
+  {
+   "t": 19.8,
+   "tool": "get_traces",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 21.42,
+   "tool": "set_model_response",
+   "args": {
+    "status": "diagnosed",
+    "candidates": [
+     {
+      "fault_type": "cpu",
+      "rationale": "The productcatalogservice shows significant increases in CPU, memory, and latency, and it is a dependency for the services experiencing high latency (frontend, recommendationservice).",
+      "citations": [
+       {
+        "timestamp": 1705491651,
+        "component": "productcatalogservice",
+        "direction": "up",
+        "evidence_id": "E1",
+        "signal": "productcatalogservice_latency"
+       },
+       {
+        "direction": "up",
+        "evidence_id": "E8",
+        "signal": "productcatalogservice_mem",
+        "component": "productcatalogservice",
+        "timestamp": 1705491651
+       },
+       {
+        "direction": "up",
+        "evidence_id": "E9",
+        "timestamp": 1705491651,
+        "component": "productcatalogservice",
+        "signal": "productcatalogservice_cpu"
+       }
+      ],
+      "component": "productcatalogservice"
+     }
+    ],
+    "summary": "The productcatalogservice is experiencing high CPU and memory usage, which is causing increased latency in its own operations and cascading latency in services that depend on it, such as the frontend and recommendationservice. The root cause is likely a resource exhaustion issue within the productcatalogservice."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 24798,
+  "output_tokens": 385,
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "wall_s": 21.43
+ },
+ "error": null
+}

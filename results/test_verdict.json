@@ -1,0 +1,55 @@
+{
+ "split": "test",
+ "rules": [
+  {
+   "id": "C2",
+   "status": "not supported",
+   "only_a": 7,
+   "only_b": 4,
+   "n": 60,
+   "diff": 0.050000000000000044,
+   "ci95": [
+    -0.06451460135854697,
+    0.1662411914355974
+   ],
+   "p_value": 0.548828125,
+   "guards_hold": true,
+   "sentence": "C2 (full vs react_checker, AC@1): wins 7, losses 4; diff +0.050, Newcombe 95% CI [-0.065, 0.166], exact McNemar p = 0.549, n = 60; needs diff >= 6/60, p < 0.05 and all guards to hold (guards hold): not supported."
+  },
+  {
+   "id": "C1_b2",
+   "status": "pending (run missing or incomplete)",
+   "sentence": "C1 (react_checker vs B2): pending (run missing or incomplete)."
+  },
+  {
+   "id": "C1_b2c",
+   "status": "pending (run missing or incomplete)",
+   "sentence": "C1 (react_checker vs B2-cite): pending (run missing or incomplete)."
+  }
+ ],
+ "guards": [
+  {
+   "name": "EV-AC@1",
+   "status": "pass",
+   "detail": "full 56 vs react_checker 53 (tolerance 2)"
+  },
+  {
+   "name": "mean tokens",
+   "status": "pass",
+   "detail": "full 33,445 vs 2 x react_checker 57,775"
+  },
+  {
+   "name": "p95 time",
+   "status": "pass",
+   "detail": "full 52.3 s (cap 300 s)"
+  }
+ ],
+ "sentences": [
+  "C2 (full vs react_checker, AC@1): wins 7, losses 4; diff +0.050, Newcombe 95% CI [-0.065, 0.166], exact McNemar p = 0.549, n = 60; needs diff >= 6/60, p < 0.05 and all guards to hold (guards hold): not supported.",
+  "C1 (react_checker vs B2): pending (run missing or incomplete).",
+  "C1 (react_checker vs B2-cite): pending (run missing or incomplete).",
+  "Guard EV-AC@1: pass (full 56 vs react_checker 53 (tolerance 2)).",
+  "Guard mean tokens: pass (full 33,445 vs 2 x react_checker 57,775).",
+  "Guard p95 time: pass (full 52.3 s (cap 300 s))."
+ ]
+}

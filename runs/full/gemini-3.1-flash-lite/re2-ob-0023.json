@@ -1,0 +1,538 @@
+{
+ "case_id": "re2-ob-0023",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "currencyservice",
+    "fault_type": "mem",
+    "citations": [
+     {
+      "evidence_id": "E22",
+      "component": "currencyservice",
+      "signal": "currencyservice_mem",
+      "direction": "up",
+      "timestamp": 1705690057
+     },
+     {
+      "evidence_id": "E26",
+      "component": "currencyservice",
+      "signal": "currencyservice_latency",
+      "direction": "up",
+      "timestamp": 1705690057
+     },
+     {
+      "evidence_id": "E21",
+      "component": "currencyservice",
+      "signal": "currencyservice_cpu",
+      "direction": "up",
+      "timestamp": 1705690057
+     }
+    ],
+    "rationale": "The currencyservice shows a significant increase in memory usage and latency, which correlates with the latency spikes observed in the frontend and checkoutservice."
+   }
+  ],
+  "summary": "The currencyservice is experiencing a memory issue, leading to increased latency that propagates to the frontend and checkoutservice. The memory usage of currencyservice increased significantly during the incident window."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "currencyservice",
+     "fault_type": "mem",
+     "citations": [
+      {
+       "evidence_id": "E22",
+       "component": "currencyservice",
+       "signal": "currencyservice_mem",
+       "direction": "up",
+       "timestamp": 1705690057
+      },
+      {
+       "evidence_id": "E26",
+       "component": "currencyservice",
+       "signal": "currencyservice_latency",
+       "direction": "up",
+       "timestamp": 1705690057
+      },
+      {
+       "evidence_id": "E21",
+       "component": "currencyservice",
+       "signal": "currencyservice_cpu",
+       "direction": "up",
+       "timestamp": 1705690057
+      }
+     ],
+     "rationale": "The currencyservice shows a significant increase in memory usage and latency, which correlates with the latency spikes observed in the frontend and checkoutservice."
+    }
+   ],
+   "summary": "The currencyservice is experiencing a memory issue, leading to increased latency that propagates to the frontend and checkoutservice. The memory usage of currencyservice increased significantly during the incident window."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 2584.296371243913,
+   "after": 2977.1135743726654,
+   "direction": "up",
+   "detail": {
+    "score": 25065.019
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_mem",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 45806632.96,
+   "after": 182825656.32,
+   "direction": "up",
+   "detail": {
+    "score": 656.931
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.22752776422372548,
+   "after": 1.816981821982901,
+   "direction": "up",
+   "detail": {
+    "score": 183.025
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.0096090097197643,
+   "after": 0.019395616635141683,
+   "direction": "up",
+   "detail": {
+    "score": 133.239
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.20535430812093466,
+   "after": 1.6568928852715776,
+   "direction": "up",
+   "detail": {
+    "score": 115.619
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.05014230497726565,
+   "after": 0.4504329820731605,
+   "direction": "up",
+   "detail": {
+    "score": 72.93
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "shippingservice",
+   "signal": "shippingservice_mem",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 9100984.32,
+   "after": 9111422.293333333,
+   "direction": "flat",
+   "detail": {
+    "score": 71.0
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.00527096436432967,
+   "after": 0.00856541429239469,
+   "direction": "up",
+   "detail": {
+    "score": 40.345
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.00481047408755221,
+   "after": 0.008356954500500396,
+   "direction": "up",
+   "detail": {
+    "score": 37.546
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 43963528.53333333,
+   "after": 43974137.17333333,
+   "direction": "flat",
+   "detail": {
+    "score": 32.0
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 45.68130000000001,
+   "after": 708.3174000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "frontend",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 160.98819999999995,
+   "after": 1294.4554,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 189.63510000000002,
+   "after": 1316.0402,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 192.9978,
+   "after": 1318.789,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 66.7745,
+   "after": 276.1412,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 56.05720000000001,
+   "after": 185.12980000000002,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 4.310300000000001,
+   "after": 8.6568,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 6.0242,
+   "after": 11.651800000000001,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "Getting supported currencies...",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 648.0,
+   "after": 575.7,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "conversion request successful",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 1713.3,
+   "after": 1557.1,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_cpu",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 32.46352662820567,
+   "after": 46.7085364482413,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E22",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_mem",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 45806632.96,
+   "after": 182825656.32,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E23",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_diskio",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.0,
+   "after": 0.0,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E24",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_socket",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 4.0,
+   "after": 6.96,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E25",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_workload",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 78.61410000000001,
+   "after": 71.04777333333332,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E26",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705689457,
+   "t_end": 1705690657,
+   "before": 0.05014230497726565,
+   "after": 0.4504329820731605,
+   "direction": "up",
+   "detail": {}
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.4,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 2.39,
+   "tool": "get_traces",
+   "args": {
+    "start": 1705689457,
+    "end": 1705690657
+   }
+  },
+  {
+   "t": 6.36,
+   "tool": "get_logs",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 10.5,
+   "tool": "query_metrics",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 13.03,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "rationale": "The currencyservice shows a significant increase in memory usage and latency, which correlates with the latency spikes observed in the frontend and checkoutservice.",
+      "citations": [
+       {
+        "timestamp": 1705690057,
+        "component": "currencyservice",
+        "signal": "currencyservice_mem",
+        "direction": "up",
+        "evidence_id": "E22"
+       },
+       {
+        "component": "currencyservice",
+        "evidence_id": "E26",
+        "direction": "up",
+        "signal": "currencyservice_latency",
+        "timestamp": 1705690057
+       },
+       {
+        "component": "currencyservice",
+        "direction": "up",
+        "signal": "currencyservice_cpu",
+        "timestamp": 1705690057,
+        "evidence_id": "E21"
+       }
+      ],
+      "component": "currencyservice",
+      "fault_type": "mem"
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The currencyservice is experiencing a memory issue, leading to increased latency that propagates to the frontend and checkoutservice. The memory usage of currencyservice increased significantly during the incident window."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 17638,
+  "output_tokens": 363,
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "wall_s": 13.04
+ },
+ "error": null
+}

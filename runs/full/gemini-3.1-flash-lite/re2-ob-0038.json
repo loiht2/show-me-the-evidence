@@ -1,0 +1,770 @@
+{
+ "case_id": "re2-ob-0038",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "recommendationservice",
+    "fault_type": "unknown",
+    "citations": [
+     {
+      "evidence_id": "E2",
+      "component": "recommendationservice",
+      "signal": "recommendationservice_latency",
+      "direction": "up",
+      "timestamp": 1705547762
+     },
+     {
+      "evidence_id": "E20",
+      "component": "recommendationservice",
+      "signal": "/hipstershop.RecommendationService/ListRecommendations",
+      "direction": "up",
+      "timestamp": 1705547762
+     }
+    ],
+    "rationale": "The recommendationservice shows a significant increase in latency, which propagates to the frontend, while its downstream dependency (productcatalogservice) remains stable."
+   }
+  ],
+  "summary": "The recommendationservice is experiencing a significant latency increase, causing the frontend to slow down. The downstream productcatalogservice is performing normally, suggesting the issue is internal to the recommendationservice."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "recommendationservice",
+     "fault_type": "unknown",
+     "citations": [
+      {
+       "evidence_id": "E2",
+       "component": "recommendationservice",
+       "signal": "recommendationservice_latency",
+       "direction": "up",
+       "timestamp": 1705547762
+      },
+      {
+       "evidence_id": "E20",
+       "component": "recommendationservice",
+       "signal": "/hipstershop.RecommendationService/ListRecommendations",
+       "direction": "up",
+       "timestamp": 1705547762
+      }
+     ],
+     "rationale": "The recommendationservice shows a significant increase in latency, which propagates to the frontend, while its downstream dependency (productcatalogservice) remains stable."
+    }
+   ],
+   "summary": "The recommendationservice is experiencing a significant latency increase, causing the frontend to slow down. The downstream productcatalogservice is performing normally, suggesting the issue is internal to the recommendationservice."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 2708.534534183536,
+   "after": 2732.0934531165867,
+   "direction": "flat",
+   "detail": {
+    "score": 23743.551
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.009594185112230168,
+   "after": 0.43626256911021405,
+   "direction": "up",
+   "detail": {
+    "score": 4692.827
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.18183632140181819,
+   "after": 0.6161791542672468,
+   "direction": "up",
+   "detail": {
+    "score": 46.763
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 2994039.466666667,
+   "after": 2989943.466666667,
+   "direction": "flat",
+   "detail": {
+    "score": 32.0
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.004403798884823612,
+   "after": 0.004766644705442256,
+   "direction": "flat",
+   "detail": {
+    "score": 18.159
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 47540353.70666666,
+   "after": 47623345.49333333,
+   "direction": "flat",
+   "detail": {
+    "score": 8.571
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.004794055727791943,
+   "after": 0.004791219128405979,
+   "direction": "flat",
+   "detail": {
+    "score": 6.58
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "shippingservice",
+   "signal": "shippingservice_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.004590834466260995,
+   "after": 0.004595639518837453,
+   "direction": "flat",
+   "detail": {
+    "score": 4.485
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_mem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 10575742.293333333,
+   "after": 10499358.72,
+   "direction": "flat",
+   "detail": {
+    "score": 3.61
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_mem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 114420340.05333333,
+   "after": 114484613.12,
+   "direction": "flat",
+   "detail": {
+    "score": 3.355
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 9.3471,
+   "after": 409.6303,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "frontend",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 135.47180000000003,
+   "after": 501.9401,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 34.639300000000006,
+   "after": 43.33999999999999,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.CartService/AddItem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 6.297499999999999,
+   "after": 6.6098,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 3.561,
+   "after": 3.517,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ShippingService/GetQuote",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 3.7986000000000004,
+   "after": 3.7429,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 4.0967,
+   "after": 4.028099999999999,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "frontend",
+   "signal": "hipstershop.AdService/GetAds",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 4.1082,
+   "after": 4.026800000000001,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 3.8876999999999997,
+   "after": 204.085,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 4.5564,
+   "after": 204.7372,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.060099999999999994,
+   "after": 0.059,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.02,
+   "after": 0.021,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.019,
+   "after": 0.019,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.01810000000000001,
+   "after": 0.018,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 10.961700000000002,
+   "after": 10.837,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=[]",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 1.2,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>YMWWN<n>N<n>O', 'OLJCESPC<n>Z']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.8,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E28",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['LS<n>PSXUNUM', '<n>ZYFJ<n>GM<n>N', '<n>PUK<n>V<n>EV<n>', '<n>YMWWN<n>N<n>O', '<n>E<n>ZMYYFZ']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E29",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['OLJCESPC<n>Z', '<n>PUK<n>V<n>EV<n>']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.5,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E30",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>E<n>ZMYYFZ', 'OLJCESPC<n>Z', '<n>SIQT<n>TOJO', '<n>PUK<n>V<n>EV<n>', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E31",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>PUK<n>V<n>EV<n>', 'L<n>ECAV<n>KIM', '<n>SIQT<n>TOJO', 'LS<n>PSXUNUM', '<n>E<n>ZMYYFZ']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E32",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', '<n>VCHSJNUP', 'OLJCESPC<n>Z', '<n>ZYFJ<n>GM<n>N', 'L<n>ECAV<n>KIM']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E33",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', 'LS<n>PSXUNUM', 'L<n>ECAV<n>KIM', 'OLJCESPC<n>Z', '<n>PUK<n>V<n>EV<n>']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E34",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', 'OLJCESPC<n>Z']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E35",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['OLJCESPC<n>Z', '<n>SIQT<n>TOJO']",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E36",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_cpu",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 2.7727904362084814,
+   "after": 2.8783368479598783,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E37",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 47540353.70666666,
+   "after": 47623345.49333333,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E38",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_diskio",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.0,
+   "after": 0.0,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E39",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_socket",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 4.0,
+   "after": 4.0,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E40",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_workload",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 18.689758333333334,
+   "after": 17.72251,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E41",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705547162,
+   "t_end": 1705548362,
+   "before": 0.009594185112230168,
+   "after": 0.43626256911021405,
+   "direction": "up",
+   "detail": {}
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 0.95,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 4.48,
+   "tool": "get_traces",
+   "args": {
+    "service": "frontend"
+   }
+  },
+  {
+   "t": 14.68,
+   "tool": "get_traces",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 16.61,
+   "tool": "get_traces",
+   "args": {
+    "service": "productcatalogservice"
+   }
+  },
+  {
+   "t": 19.74,
+   "tool": "get_logs",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 22.78,
+   "tool": "get_logs",
+   "args": {
+    "pattern": "error|exception|fail|timeout",
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 25.08,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "recommendationservice"
+   }
+  },
+  {
+   "t": 27.11,
+   "tool": "query_metrics",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 31.06,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "component": "recommendationservice",
+      "citations": [
+       {
+        "signal": "recommendationservice_latency",
+        "evidence_id": "E2",
+        "direction": "up",
+        "component": "recommendationservice",
+        "timestamp": 1705547762
+       },
+       {
+        "evidence_id": "E20",
+        "signal": "/hipstershop.RecommendationService/ListRecommendations",
+        "direction": "up",
+        "component": "recommendationservice",
+        "timestamp": 1705547762
+       }
+      ],
+      "fault_type": "unknown",
+      "rationale": "The recommendationservice shows a significant increase in latency, which propagates to the frontend, while its downstream dependency (productcatalogservice) remains stable."
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The recommendationservice is experiencing a significant latency increase, causing the frontend to slow down. The downstream productcatalogservice is performing normally, suggesting the issue is internal to the recommendationservice."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 42267,
+  "output_tokens": 371,
+  "llm_calls": 9,
+  "tool_calls": 8,
+  "wall_s": 31.17
+ },
+ "error": null
+}

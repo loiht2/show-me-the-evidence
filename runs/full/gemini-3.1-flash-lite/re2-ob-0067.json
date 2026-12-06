@@ -1,0 +1,805 @@
+{
+ "case_id": "re2-ob-0067",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "checkoutservice",
+    "fault_type": "mem",
+    "citations": [
+     {
+      "evidence_id": "E2",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_latency",
+      "direction": "up",
+      "timestamp": 1708489141
+     },
+     {
+      "evidence_id": "E5",
+      "component": "checkoutservice",
+      "signal": "checkoutservice_mem",
+      "direction": "up",
+      "timestamp": 1708489141
+     }
+    ],
+    "rationale": "Checkoutservice shows a significant increase in memory usage and latency, and it is the central service coordinating the order process which is failing."
+   }
+  ],
+  "summary": "The checkoutservice is experiencing high latency and increased memory usage, which is causing delays in the order processing flow. The root cause appears to be internal to the checkoutservice, as it is the primary service where the latency is observed across all its dependencies."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "checkoutservice",
+     "fault_type": "mem",
+     "citations": [],
+     "rationale": "Checkoutservice shows a significant increase in memory usage and latency, and it is the central service coordinating the order process which is failing."
+    }
+   ],
+   "summary": "The checkoutservice is experiencing high latency and increased memory usage, which is causing delays in the order processing flow. The root cause appears to be internal to the checkoutservice, as it is the primary service where the latency is observed across all its dependencies."
+  },
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "checkoutservice",
+     "fault_type": "mem",
+     "citations": [
+      {
+       "evidence_id": "E2",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_latency",
+       "direction": "up",
+       "timestamp": 1708489141
+      },
+      {
+       "evidence_id": "E5",
+       "component": "checkoutservice",
+       "signal": "checkoutservice_mem",
+       "direction": "up",
+       "timestamp": 1708489141
+      }
+     ],
+     "rationale": "Checkoutservice shows a significant increase in memory usage and latency, and it is the central service coordinating the order process which is failing."
+    }
+   ],
+   "summary": "The checkoutservice is experiencing high latency and increased memory usage, which is causing delays in the order processing flow. The root cause appears to be internal to the checkoutservice, as it is the primary service where the latency is observed across all its dependencies."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 1332.2241603517284,
+   "after": 2569.917300640438,
+   "direction": "up",
+   "detail": {
+    "score": 26784.371
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.21482909553175128,
+   "after": 5.493641291785715,
+   "direction": "up",
+   "detail": {
+    "score": 2559.438
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_latency",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.009500430201310058,
+   "after": 0.04915944865000355,
+   "direction": "up",
+   "detail": {
+    "score": 2059.175
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_latency",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.004660943406521861,
+   "after": 0.006003658819689083,
+   "direction": "up",
+   "detail": {
+    "score": 124.362
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 12358806.186666667,
+   "after": 17459077.12,
+   "direction": "up",
+   "detail": {
+    "score": 57.32
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 2998995.6266666665,
+   "after": 2984673.28,
+   "direction": "flat",
+   "detail": {
+    "score": 32.0
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 43378899.626666665,
+   "after": 43719127.04,
+   "direction": "flat",
+   "detail": {
+    "score": 11.6
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 99308714.66666667,
+   "after": 101823918.08,
+   "direction": "flat",
+   "detail": {
+    "score": 5.908
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 14245082.453333333,
+   "after": 14842914.133333333,
+   "direction": "flat",
+   "detail": {
+    "score": 4.855
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 27181090.133333333,
+   "after": 30117102.933333334,
+   "direction": "up",
+   "detail": {
+    "score": 4.166
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 4.152200000000001,
+   "after": 861.6712,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 2.894,
+   "after": 415.999,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 3.999,
+   "after": 418.89300000000003,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/GetQuote",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 3.7346,
+   "after": 260.8591,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/EmptyCart",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 6.309799999999999,
+   "after": 402.67180000000053,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.PaymentService/Charge",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 8.898399999999999,
+   "after": 505.16429999999997,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 5.2064,
+   "after": 229.3957,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 5.912,
+   "after": 255.15559999999996,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "redis",
+   "signal": "<n>:C <n> Feb <n> <n>:<n>:<n> * DB saved on disk",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.2,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "redis",
+   "signal": "<n>:C <n> Feb <n> <n>:<n>:<n> * Fork CoW for RDB: current <n> MB, peak <n> MB, average <n> MB",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.2,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "redis",
+   "signal": "<n>:M <n> Feb <n> <n>:<n>:<n> * <n> changes in <n> seconds. Saving...",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.2,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "redis",
+   "signal": "<n>:M <n> Feb <n> <n>:<n>:<n> * Background saving started by pid <n>",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.2,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "redis",
+   "signal": "<n>:M <n> Feb <n> <n>:<n>:<n> * Background saving terminated with success",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.2,
+   "after": 0.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"JPY\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 5.4,
+   "after": 7.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "Profiling disabled.",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.0,
+   "after": 0.1,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "Tracing enabled.",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.0,
+   "after": 0.1,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "service config: &{productCatalogSvcAddr:productcatalogservice:<n> productCatalogSvcConn:<n>xc<n>a<n> cartSvcAddr:cartservice:<n> cartSvcConn:<n>xc<n>f<n> currencySvcAddr:currencyservice:<n> currencySv",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.0,
+   "after": 0.1,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E28",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "starting to listen on tcp: \"[::]:<n>\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.0,
+   "after": 0.1,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E29",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"CAD\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 7.9,
+   "after": 6.9,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E30",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"EUR\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 7.0,
+   "after": 5.7,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E31",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "[PlaceOrder] user_id=\"<id>\" user_currency=\"USD\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 8.2,
+   "after": 6.6,
+   "direction": "down",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E32",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "order confirmation email sent to \"someone@example.com\"",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 28.5,
+   "after": 26.6,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E33",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "checkoutservice",
+   "signal": "payment went through (transaction_id: <id>)",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 28.5,
+   "after": 26.6,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E34",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_cpu",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 2.794315815965701,
+   "after": 2.441310150047256,
+   "direction": "down",
+   "detail": {}
+  },
+  {
+   "id": "E35",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 42131258.02666666,
+   "after": 43340875.093333334,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E36",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_socket",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 4.0,
+   "after": 4.46,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E37",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_workload",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 25.758573333333334,
+   "after": 23.517426666666665,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E38",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.006304508303473846,
+   "after": 0.005754801820393663,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E39",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_cpu",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 0.26593683529288453,
+   "after": 0.2589563121003745,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E40",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 2998995.6266666665,
+   "after": 2984673.28,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E41",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 1332.2241603517284,
+   "after": 2569.917300640438,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E42",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_socket",
+   "t_start": 1708488541,
+   "t_end": 1708489741,
+   "before": 4.0,
+   "after": 4.0,
+   "direction": "flat",
+   "detail": {}
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.04,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 1.92,
+   "tool": "get_traces",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 5.96,
+   "tool": "get_traces",
+   "args": {
+    "service": "cartservice"
+   }
+  },
+  {
+   "t": 9.26,
+   "tool": "get_logs",
+   "args": {
+    "service": "redis"
+   }
+  },
+  {
+   "t": 28.29,
+   "tool": "get_logs",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 30.25,
+   "tool": "query_metrics",
+   "args": {
+    "service": "cartservice"
+   }
+  },
+  {
+   "t": 32.37,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "checkoutservice"
+   }
+  },
+  {
+   "t": 34.58,
+   "tool": "query_metrics",
+   "args": {
+    "service": "redis"
+   }
+  },
+  {
+   "t": 36.57,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "component": "checkoutservice",
+      "fault_type": "mem",
+      "rationale": "Checkoutservice shows a significant increase in memory usage and latency, and it is the central service coordinating the order process which is failing."
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The checkoutservice is experiencing high latency and increased memory usage, which is causing delays in the order processing flow. The root cause appears to be internal to the checkoutservice, as it is the primary service where the latency is observed across all its dependencies."
+   }
+  },
+  {
+   "t": 37.9,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "rationale": "Checkoutservice shows a significant increase in memory usage and latency, and it is the central service coordinating the order process which is failing.",
+      "citations": [
+       {
+        "signal": "checkoutservice_latency",
+        "direction": "up",
+        "timestamp": 1708489141,
+        "component": "checkoutservice",
+        "evidence_id": "E2"
+       },
+       {
+        "direction": "up",
+        "timestamp": 1708489141,
+        "component": "checkoutservice",
+        "signal": "checkoutservice_mem",
+        "evidence_id": "E5"
+       }
+      ],
+      "fault_type": "mem",
+      "component": "checkoutservice"
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The checkoutservice is experiencing high latency and increased memory usage, which is causing delays in the order processing flow. The root cause appears to be internal to the checkoutservice, as it is the primary service where the latency is observed across all its dependencies."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 48155,
+  "output_tokens": 477,
+  "llm_calls": 10,
+  "tool_calls": 8,
+  "wall_s": 37.92
+ },
+ "error": null
+}

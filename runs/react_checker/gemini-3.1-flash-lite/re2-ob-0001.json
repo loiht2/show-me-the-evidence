@@ -1,0 +1,651 @@
+{
+ "case_id": "re2-ob-0001",
+ "method": "react_checker",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "react-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "currencyservice",
+    "fault_type": "cpu",
+    "citations": [
+     {
+      "evidence_id": "E9",
+      "component": "currencyservice",
+      "signal": "currencyservice_cpu",
+      "direction": "up",
+      "timestamp": 1705697241
+     },
+     {
+      "evidence_id": "E7",
+      "component": "currencyservice",
+      "signal": "currencyservice_mem",
+      "direction": "up",
+      "timestamp": 1705697241
+     },
+     {
+      "evidence_id": "E26",
+      "component": "currencyservice",
+      "signal": "currencyservice_diskio",
+      "direction": "up",
+      "timestamp": 1705697241
+     },
+     {
+      "evidence_id": "E27",
+      "component": "currencyservice",
+      "signal": "currencyservice_socket",
+      "direction": "up",
+      "timestamp": 1705697241
+     }
+    ],
+    "rationale": "The currencyservice shows significant increases in CPU, memory, disk I/O, and socket usage, which correlates with increased latency in the checkoutservice's calls to the currencyservice."
+   }
+  ],
+  "summary": "The currencyservice is experiencing a resource-related issue (CPU, memory, disk I/O, and socket usage), which is causing increased latency in the checkoutservice's calls to it, ultimately impacting the overall system performance."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "currencyservice",
+     "fault_type": "cpu",
+     "citations": [],
+     "rationale": "The currencyservice shows significant increases in CPU, memory, disk I/O, and socket usage, which correlates with increased latency in the checkoutservice's calls to the currencyservice."
+    }
+   ],
+   "summary": "The currencyservice is experiencing a resource-related issue (CPU, memory, disk I/O, and socket usage), which is causing increased latency in the checkoutservice's calls to it, ultimately impacting the overall system performance."
+  },
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "currencyservice",
+     "fault_type": "cpu",
+     "citations": [
+      {
+       "evidence_id": "E9",
+       "component": "currencyservice",
+       "signal": "currencyservice_cpu",
+       "direction": "up",
+       "timestamp": 1705697241
+      },
+      {
+       "evidence_id": "E7",
+       "component": "currencyservice",
+       "signal": "currencyservice_mem",
+       "direction": "up",
+       "timestamp": 1705697241
+      },
+      {
+       "evidence_id": "E26",
+       "component": "currencyservice",
+       "signal": "currencyservice_diskio",
+       "direction": "up",
+       "timestamp": 1705697241
+      },
+      {
+       "evidence_id": "E27",
+       "component": "currencyservice",
+       "signal": "currencyservice_socket",
+       "direction": "up",
+       "timestamp": 1705697241
+      }
+     ],
+     "rationale": "The currencyservice shows significant increases in CPU, memory, disk I/O, and socket usage, which correlates with increased latency in the checkoutservice's calls to the currencyservice."
+    }
+   ],
+   "summary": "The currencyservice is experiencing a resource-related issue (CPU, memory, disk I/O, and socket usage), which is causing increased latency in the checkoutservice's calls to it, ultimately impacting the overall system performance."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 2483.9155307587416,
+   "after": 2312.8069145267586,
+   "direction": "flat",
+   "detail": {
+    "score": 28836.947
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.004817312157292034,
+   "after": 0.018217113326867967,
+   "direction": "up",
+   "detail": {
+    "score": 2462.628
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.009571854196619633,
+   "after": 0.009883007611645032,
+   "direction": "flat",
+   "detail": {
+    "score": 58.093
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.22715237540891736,
+   "after": 0.5997003220411784,
+   "direction": "up",
+   "detail": {
+    "score": 56.049
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.20660259055208358,
+   "after": 0.6258972408462322,
+   "direction": "up",
+   "detail": {
+    "score": 34.762
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 43976574.29333334,
+   "after": 43982704.64,
+   "direction": "flat",
+   "detail": {
+    "score": 31.0
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_mem",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 44112759.46666667,
+   "after": 52497107.626666665,
+   "direction": "up",
+   "detail": {
+    "score": 16.075
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.052066634827925194,
+   "after": 0.11774918138408592,
+   "direction": "up",
+   "detail": {
+    "score": 14.854
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_cpu",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 32.34479032658021,
+   "after": 47.177489095919825,
+   "direction": "up",
+   "detail": {
+    "score": 8.793
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 45890498.56,
+   "after": 45893474.986666664,
+   "direction": "flat",
+   "detail": {
+    "score": 6.0
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 196.5638,
+   "after": 515.606,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 68.5296,
+   "after": 100.7589,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/GetQuote",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 4.6736,
+   "after": 6.389,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 4.8797999999999995,
+   "after": 5.85,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 4.8096,
+   "after": 5.123,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 3.178,
+   "after": 3.3564000000000003,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.PaymentService/Charge",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 6.2988,
+   "after": 6.513,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/GetCart",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 5.1764,
+   "after": 5.283,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.grpc.health.v1.Health/Check",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.065,
+   "after": 0.07840000000000004,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/Convert",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.196,
+   "after": 0.219,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "currencyservice",
+   "signal": "grpc.hipstershop.CurrencyService/GetSupportedCurrencies",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.231,
+   "after": 0.212,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "conversion request successful",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 1733.3,
+   "after": 1706.7,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "currencyservice",
+   "signal": "Getting supported currencies...",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 647.0,
+   "after": 615.8,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_cpu",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 32.34479032658021,
+   "after": 47.177489095919825,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E25",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_mem",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 44112759.46666667,
+   "after": 52497107.626666665,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E26",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_diskio",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.0,
+   "after": 4472.521828507548,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E27",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_socket",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 4.0,
+   "after": 17.491666666666667,
+   "direction": "up",
+   "detail": {}
+  },
+  {
+   "id": "E28",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_workload",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 79.25061666666666,
+   "after": 77.41341,
+   "direction": "flat",
+   "detail": {}
+  },
+  {
+   "id": "E29",
+   "tool": "query_metrics",
+   "kind": "metric",
+   "component": "currencyservice",
+   "signal": "currencyservice_latency",
+   "t_start": 1705696641,
+   "t_end": 1705697841,
+   "before": 0.052066634827925194,
+   "after": 0.11774918138408592,
+   "direction": "up",
+   "detail": {}
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.29,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 3.59,
+   "tool": "get_traces",
+   "args": {
+    "service": "cartservice"
+   }
+  },
+  {
+   "t": 7.0,
+   "tool": "get_traces",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 8.45,
+   "tool": "get_traces",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 9.67,
+   "tool": "get_logs",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 12.2,
+   "tool": "get_logs",
+   "args": {
+    "pattern": "error|exception|fail|critical|warn"
+   }
+  },
+  {
+   "t": 29.05,
+   "tool": "query_metrics",
+   "args": {
+    "service": "currencyservice"
+   }
+  },
+  {
+   "t": 30.23,
+   "tool": "set_model_response",
+   "args": {
+    "summary": "The currencyservice is experiencing a resource-related issue (CPU, memory, disk I/O, and socket usage), which is causing increased latency in the checkoutservice's calls to it, ultimately impacting the overall system performance.",
+    "status": "diagnosed",
+    "candidates": [
+     {
+      "rationale": "The currencyservice shows significant increases in CPU, memory, disk I/O, and socket usage, which correlates with increased latency in the checkoutservice's calls to the currencyservice.",
+      "fault_type": "cpu",
+      "component": "currencyservice"
+     }
+    ]
+   }
+  },
+  {
+   "t": 31.64,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "citations": [
+       {
+        "component": "currencyservice",
+        "timestamp": 1705697241,
+        "evidence_id": "E9",
+        "signal": "currencyservice_cpu",
+        "direction": "up"
+       },
+       {
+        "direction": "up",
+        "evidence_id": "E7",
+        "signal": "currencyservice_mem",
+        "component": "currencyservice",
+        "timestamp": 1705697241
+       },
+       {
+        "direction": "up",
+        "signal": "currencyservice_diskio",
+        "timestamp": 1705697241,
+        "evidence_id": "E26",
+        "component": "currencyservice"
+       },
+       {
+        "evidence_id": "E27",
+        "direction": "up",
+        "timestamp": 1705697241,
+        "signal": "currencyservice_socket",
+        "component": "currencyservice"
+       }
+      ],
+      "component": "currencyservice",
+      "fault_type": "cpu",
+      "rationale": "The currencyservice shows significant increases in CPU, memory, disk I/O, and socket usage, which correlates with increased latency in the checkoutservice's calls to the currencyservice."
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The currencyservice is experiencing a resource-related issue (CPU, memory, disk I/O, and socket usage), which is causing increased latency in the checkoutservice's calls to it, ultimately impacting the overall system performance."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 34242,
+  "output_tokens": 612,
+  "llm_calls": 9,
+  "tool_calls": 7,
+  "wall_s": 31.66
+ },
+ "error": null
+}

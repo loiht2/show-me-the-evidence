@@ -1,0 +1,481 @@
+{
+ "case_id": "re2-ob-0074",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "emailservice",
+    "fault_type": "cpu",
+    "citations": [
+     {
+      "evidence_id": "E4",
+      "component": "emailservice",
+      "signal": "emailservice_cpu",
+      "direction": "up",
+      "timestamp": 1705728625
+     },
+     {
+      "evidence_id": "E3",
+      "component": "emailservice",
+      "signal": "emailservice_mem",
+      "direction": "up",
+      "timestamp": 1705728625
+     },
+     {
+      "evidence_id": "E2",
+      "component": "emailservice",
+      "signal": "emailservice_latency",
+      "direction": "up",
+      "timestamp": 1705728625
+     }
+    ],
+    "rationale": "The emailservice shows significant increases in CPU and memory usage, which correlates with increased latency in its operations and the checkoutservice's calls to it."
+   }
+  ],
+  "summary": "The emailservice is experiencing high CPU and memory usage, causing increased latency in order confirmation emails. This latency propagates to the checkoutservice, which depends on the emailservice."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "emailservice",
+     "fault_type": "cpu",
+     "citations": [
+      {
+       "evidence_id": "E4",
+       "component": "emailservice",
+       "signal": "emailservice_cpu",
+       "direction": "up",
+       "timestamp": 1705728625
+      },
+      {
+       "evidence_id": "E3",
+       "component": "emailservice",
+       "signal": "emailservice_mem",
+       "direction": "up",
+       "timestamp": 1705728625
+      },
+      {
+       "evidence_id": "E2",
+       "component": "emailservice",
+       "signal": "emailservice_latency",
+       "direction": "up",
+       "timestamp": 1705728625
+      }
+     ],
+     "rationale": "The emailservice shows significant increases in CPU and memory usage, which correlates with increased latency in its operations and the checkoutservice's calls to it."
+    }
+   ],
+   "summary": "The emailservice is experiencing high CPU and memory usage, causing increased latency in order confirmation emails. This latency propagates to the checkoutservice, which depends on the emailservice."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 2546.9923897121666,
+   "after": 2642.573228296231,
+   "direction": "flat",
+   "detail": {
+    "score": 23621.684
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_latency",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.004635673250059463,
+   "after": 0.053542892605853015,
+   "direction": "up",
+   "detail": {
+    "score": 1214.529
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 43546787.84,
+   "after": 53846227.626666665,
+   "direction": "up",
+   "detail": {
+    "score": 1050.333
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_cpu",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.28352896422377455,
+   "after": 10.115076130920228,
+   "direction": "up",
+   "detail": {
+    "score": 435.615
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 2963162.453333333,
+   "after": 2964186.453333333,
+   "direction": "flat",
+   "detail": {
+    "score": 30.0
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "cartservice",
+   "signal": "cartservice_mem",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 44413624.32,
+   "after": 44472162.986666664,
+   "direction": "flat",
+   "detail": {
+    "score": 28.0
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.2207782310352853,
+   "after": 0.23902804312137316,
+   "direction": "flat",
+   "detail": {
+    "score": 6.345
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_mem",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 34162107.733333334,
+   "after": 35033797.97333334,
+   "direction": "flat",
+   "detail": {
+    "score": 5.832
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_latency",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.004644729780561647,
+   "after": 0.004636657119787296,
+   "direction": "flat",
+   "detail": {
+    "score": 5.535
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_mem",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 44713342.29333334,
+   "after": 44770925.22666667,
+   "direction": "flat",
+   "detail": {
+    "score": 4.636
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.45680000000000004,
+   "after": 0.7124999999999999,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.0581,
+   "after": 0.064,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "emailservice",
+   "signal": "A request to send order confirmation email to someone@example.com has been received.",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 29.3,
+   "after": 30.6,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 4.728800000000001,
+   "after": 84.52449999999999,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 141.02140000000006,
+   "after": 200.903,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 3.684000000000001,
+   "after": 4.5855,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 0.02,
+   "after": 0.023,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.PaymentService/Charge",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 6.2282,
+   "after": 7.0365,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 4.3647,
+   "after": 4.8509,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.ShippingService/GetQuote",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 3.4290000000000003,
+   "after": 3.7475,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.CartService/EmptyCart",
+   "t_start": 1705728025,
+   "t_end": 1705729225,
+   "before": 5.3922,
+   "after": 5.8004999999999995,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.33,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 2.17,
+   "tool": "get_traces",
+   "args": {
+    "service": "emailservice"
+   }
+  },
+  {
+   "t": 5.6,
+   "tool": "get_logs",
+   "args": {
+    "service": "emailservice"
+   }
+  },
+  {
+   "t": 8.1,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "emailservice"
+   }
+  },
+  {
+   "t": 8.93,
+   "tool": "get_traces",
+   "args": {
+    "service": "checkoutservice"
+   }
+  },
+  {
+   "t": 11.05,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "component": "emailservice",
+      "fault_type": "cpu",
+      "rationale": "The emailservice shows significant increases in CPU and memory usage, which correlates with increased latency in its operations and the checkoutservice's calls to it.",
+      "citations": [
+       {
+        "evidence_id": "E4",
+        "component": "emailservice",
+        "signal": "emailservice_cpu",
+        "direction": "up",
+        "timestamp": 1705728625
+       },
+       {
+        "component": "emailservice",
+        "evidence_id": "E3",
+        "direction": "up",
+        "signal": "emailservice_mem",
+        "timestamp": 1705728625
+       },
+       {
+        "evidence_id": "E2",
+        "timestamp": 1705728625,
+        "direction": "up",
+        "signal": "emailservice_latency",
+        "component": "emailservice"
+       }
+      ]
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The emailservice is experiencing high CPU and memory usage, causing increased latency in order confirmation emails. This latency propagates to the checkoutservice, which depends on the emailservice."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 19535,
+  "output_tokens": 336,
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "wall_s": 11.06
+ },
+ "error": null
+}
