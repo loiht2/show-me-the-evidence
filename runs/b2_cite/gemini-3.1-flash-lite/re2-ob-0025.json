@@ -1,0 +1,368 @@
+{
+ "case_id": "re2-ob-0025",
+ "method": "b2_cite",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "react-v1-cite",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "emailservice",
+    "fault_type": "cpu",
+    "citations": [
+     {
+      "evidence_id": "E1",
+      "component": "emailservice",
+      "signal": "emailservice_mem",
+      "direction": "up",
+      "timestamp": 1705600502
+     },
+     {
+      "evidence_id": "E3",
+      "component": "emailservice",
+      "signal": "emailservice_latency",
+      "direction": "up",
+      "timestamp": 1705600502
+     },
+     {
+      "evidence_id": "E4",
+      "component": "emailservice",
+      "signal": "emailservice_cpu",
+      "direction": "up",
+      "timestamp": 1705600502
+     },
+     {
+      "evidence_id": "E12",
+      "component": "emailservice",
+      "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+      "direction": "up",
+      "timestamp": 1705600502
+     }
+    ],
+    "rationale": "The emailservice shows significant increases in CPU, memory, and latency, specifically in the SendOrderConfirmation operation, indicating it is the root cause."
+   }
+  ],
+  "summary": "The emailservice is experiencing a severe performance degradation, characterized by high CPU and memory usage, which is causing latency in the SendOrderConfirmation operation. This is likely impacting downstream services like checkoutservice."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "emailservice",
+     "fault_type": "cpu",
+     "citations": [
+      {
+       "evidence_id": "E1",
+       "component": "emailservice",
+       "signal": "emailservice_mem",
+       "direction": "up",
+       "timestamp": 1705600502
+      },
+      {
+       "evidence_id": "E3",
+       "component": "emailservice",
+       "signal": "emailservice_latency",
+       "direction": "up",
+       "timestamp": 1705600502
+      },
+      {
+       "evidence_id": "E4",
+       "component": "emailservice",
+       "signal": "emailservice_cpu",
+       "direction": "up",
+       "timestamp": 1705600502
+      },
+      {
+       "evidence_id": "E12",
+       "component": "emailservice",
+       "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+       "direction": "up",
+       "timestamp": 1705600502
+      }
+     ],
+     "rationale": "The emailservice shows significant increases in CPU, memory, and latency, specifically in the SendOrderConfirmation operation, indicating it is the root cause."
+    }
+   ],
+   "summary": "The emailservice is experiencing a severe performance degradation, characterized by high CPU and memory usage, which is causing latency in the SendOrderConfirmation operation. This is likely impacting downstream services like checkoutservice."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 42193974.61333334,
+   "after": 204536374.61333334,
+   "direction": "up",
+   "detail": {
+    "score": 55236.0
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 2668.4231063662505,
+   "after": 2630.9680083960952,
+   "direction": "flat",
+   "detail": {
+    "score": 26539.67
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_latency",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.004711671460627789,
+   "after": 1.549221282210437,
+   "direction": "up",
+   "detail": {
+    "score": 17453.729
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_cpu",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.3083119088401415,
+   "after": 18.34911642242109,
+   "direction": "up",
+   "detail": {
+    "score": 758.366
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.21255132932283333,
+   "after": 1.639287024597135,
+   "direction": "up",
+   "detail": {
+    "score": 110.537
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 3020356.2666666666,
+   "after": 3020315.3066666666,
+   "direction": "flat",
+   "detail": {
+    "score": 31.0
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.009635137979032276,
+   "after": 0.009771231567673271,
+   "direction": "flat",
+   "detail": {
+    "score": 12.412
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "shippingservice",
+   "signal": "shippingservice_mem",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 8966389.76,
+   "after": 8939936.426666666,
+   "direction": "flat",
+   "detail": {
+    "score": 6.722
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_cpu",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.6770620031391068,
+   "after": 0.6852460822123404,
+   "direction": "flat",
+   "detail": {
+    "score": 5.347
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_mem",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 15969908.053333333,
+   "after": 15981963.946666667,
+   "direction": "flat",
+   "detail": {
+    "score": 4.615
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "emailservice",
+   "signal": "A request to send order confirmation email to someone@example.com has been received.",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 28.2,
+   "after": 26.3,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.5048,
+   "after": 55.99560000000002,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "emailservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705599902,
+   "t_end": 1705601102,
+   "before": 0.063,
+   "after": 0.064,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 1.14,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 2.18,
+   "tool": "get_logs",
+   "args": {
+    "service": "emailservice"
+   }
+  },
+  {
+   "t": 121.71,
+   "tool": "get_traces",
+   "args": {
+    "service": "emailservice"
+   }
+  },
+  {
+   "t": 125.64,
+   "tool": "set_model_response",
+   "args": {
+    "status": "diagnosed",
+    "candidates": [
+     {
+      "component": "emailservice",
+      "citations": [
+       {
+        "signal": "emailservice_mem",
+        "timestamp": 1705600502,
+        "direction": "up",
+        "component": "emailservice",
+        "evidence_id": "E1"
+       },
+       {
+        "timestamp": 1705600502,
+        "evidence_id": "E3",
+        "direction": "up",
+        "component": "emailservice",
+        "signal": "emailservice_latency"
+       },
+       {
+        "signal": "emailservice_cpu",
+        "evidence_id": "E4",
+        "timestamp": 1705600502,
+        "direction": "up",
+        "component": "emailservice"
+       },
+       {
+        "signal": "/hipstershop.EmailService/SendOrderConfirmation",
+        "timestamp": 1705600502,
+        "direction": "up",
+        "component": "emailservice",
+        "evidence_id": "E12"
+       }
+      ],
+      "rationale": "The emailservice shows significant increases in CPU, memory, and latency, specifically in the SendOrderConfirmation operation, indicating it is the root cause.",
+      "fault_type": "cpu"
+     }
+    ],
+    "summary": "The emailservice is experiencing a severe performance degradation, characterized by high CPU and memory usage, which is causing latency in the SendOrderConfirmation operation. This is likely impacting downstream services like checkoutservice."
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 11131,
+  "output_tokens": 358,
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "wall_s": 125.64
+ },
+ "error": null
+}
