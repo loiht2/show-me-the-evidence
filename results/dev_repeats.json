@@ -1,0 +1,150 @@
+{
+ "runs": [
+  {
+   "method": "react_checker",
+   "repeat": 0,
+   "n": 30,
+   "ac1": 24,
+   "ev_ac1": 24
+  },
+  {
+   "method": "react_checker",
+   "repeat": 1,
+   "n": 30,
+   "ac1": 23,
+   "ev_ac1": 23
+  },
+  {
+   "method": "react_checker",
+   "repeat": 2,
+   "n": 30,
+   "ac1": 23,
+   "ev_ac1": 23
+  },
+  {
+   "method": "full",
+   "repeat": 0,
+   "n": 30,
+   "ac1": 25,
+   "ev_ac1": 25
+  },
+  {
+   "method": "full",
+   "repeat": 1,
+   "n": 30,
+   "ac1": 25,
+   "ev_ac1": 25
+  },
+  {
+   "method": "full",
+   "repeat": 2,
+   "n": 21,
+   "ac1": 18,
+   "ev_ac1": 18
+  }
+ ],
+ "variation": {
+  "react_checker": {
+   "repeats": [
+    0,
+    1,
+    2
+   ],
+   "n_common": 30,
+   "top1_changed": [
+    "re2-ob-0065"
+   ],
+   "ac1_flipped": [
+    "re2-ob-0065"
+   ],
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "n": 30,
+     "top1_differs": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "n": 30,
+     "top1_differs": 1
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "n": 30,
+     "top1_differs": 0
+    }
+   ]
+  },
+  "full": {
+   "repeats": [
+    0,
+    1,
+    2
+   ],
+   "n_common": 21,
+   "top1_changed": [],
+   "ac1_flipped": [],
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "n": 30,
+     "top1_differs": 0
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "n": 21,
+     "top1_differs": 0
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "n": 21,
+     "top1_differs": 0
+    }
+   ]
+  }
+ },
+ "full_vs_react_checker": [
+  {
+   "repeat": 0,
+   "a_only": 3,
+   "b_only": 2,
+   "n": 30,
+   "p_value": 1.0,
+   "diff": 0.033333333333333326,
+   "ci95": [
+    -0.12063638640478816,
+    0.18893855543575747
+   ]
+  },
+  {
+   "repeat": 1,
+   "a_only": 3,
+   "b_only": 1,
+   "n": 30,
+   "p_value": 0.625,
+   "diff": 0.06666666666666665,
+   "ci95": [
+    -0.06936185111169865,
+    0.2080593720583856
+   ]
+  },
+  {
+   "repeat": 2,
+   "a_only": 2,
+   "b_only": 1,
+   "n": 21,
+   "p_value": 1.0,
+   "diff": 0.04761904761904756,
+   "ci95": [
+    -0.12967984715805822,
+    0.22998596826069626
+   ]
+  }
+ ]
+}

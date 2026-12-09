@@ -1,0 +1,30 @@
+{"case_id": "re2-ob-0004", "ranks": ["checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0006", "ranks": ["emailservice", "checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0014", "ranks": ["currencyservice", "checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0021", "ranks": ["checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0029", "ranks": ["currencyservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0032", "ranks": ["emailservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0034", "ranks": ["productcatalogservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0039", "ranks": ["redis"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0040", "ranks": ["productcatalogservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0041", "ranks": ["productcatalogservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0042", "ranks": ["productcatalogservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0043", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0046", "ranks": ["emailservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0047", "ranks": ["currencyservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0048", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0050", "ranks": ["emailservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0051", "ranks": ["currencyservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0055", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0058", "ranks": ["checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0061", "ranks": ["currencyservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0062", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0065", "ranks": ["redis"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0069", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0071", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0077", "ranks": ["checkoutservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0078", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0079", "ranks": ["redis"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0082", "ranks": ["emailservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0085", "ranks": ["recommendationservice"], "model": "gemini-3.1-flash-lite"}
+{"case_id": "re2-ob-0086", "ranks": ["checkoutservice"], "model": "gemini-3.1-flash-lite"}
