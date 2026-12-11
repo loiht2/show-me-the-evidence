@@ -1,0 +1,1014 @@
+{
+ "n_citations": 886,
+ "n_failed": 19,
+ "by_method": {
+  "b2": {
+   "citations": 80,
+   "failed": 2
+  },
+  "b2_cite": {
+   "citations": 267,
+   "failed": 11
+  },
+  "react_checker": {
+   "citations": 267,
+   "failed": 3
+  },
+  "full": {
+   "citations": 272,
+   "failed": 3
+  }
+ },
+ "A_measurement": {
+  "independent code, same definitions": {
+   "n": 886,
+   "values_differ": 0,
+   "max_rel_value_diff": 2.5986260547479203e-16,
+   "direction_changed": 0,
+   "changed_by_kind": {},
+   "changed_cases": [],
+   "ev_ac1_lost_test": {
+    "b2": 0,
+    "b2_cite": 0,
+    "react_checker": 0,
+    "full": 0
+   }
+  },
+  "metric rows without a timestamp dropped": {
+   "n": 886,
+   "values_differ": 15,
+   "max_rel_value_diff": 1.219047619047619,
+   "direction_changed": 1,
+   "changed_by_kind": {
+    "metric": 1
+   },
+   "changed_cases": [
+    "re2-ob-0011"
+   ],
+   "ev_ac1_lost_test": {
+    "b2": 0,
+    "b2_cite": 0,
+    "react_checker": 0,
+    "full": 0
+   }
+  },
+  "metric missing values dropped": {
+   "n": 886,
+   "values_differ": 69,
+   "max_rel_value_diff": Infinity,
+   "direction_changed": 10,
+   "changed_by_kind": {
+    "metric": 10
+   },
+   "changed_cases": [
+    "re2-ob-0011",
+    "re2-ob-0024",
+    "re2-ob-0043",
+    "re2-ob-0051",
+    "re2-ob-0060",
+    "re2-ob-0083",
+    "re2-ob-0086"
+   ],
+   "ev_ac1_lost_test": {
+    "b2": 1,
+    "b2_cite": 3,
+    "react_checker": 1,
+    "full": 1
+   }
+  },
+  "metric median": {
+   "n": 886,
+   "values_differ": 714,
+   "max_rel_value_diff": 1.0,
+   "direction_changed": 94,
+   "changed_by_kind": {
+    "metric": 94
+   },
+   "changed_cases": [
+    "re2-ob-0001",
+    "re2-ob-0004",
+    "re2-ob-0006",
+    "re2-ob-0007",
+    "re2-ob-0010",
+    "re2-ob-0011",
+    "re2-ob-0012",
+    "re2-ob-0013",
+    "re2-ob-0015",
+    "re2-ob-0016",
+    "re2-ob-0028",
+    "re2-ob-0031",
+    "re2-ob-0033",
+    "re2-ob-0037",
+    "re2-ob-0039",
+    "re2-ob-0042",
+    "re2-ob-0043",
+    "re2-ob-0044",
+    "re2-ob-0049",
+    "re2-ob-0055",
+    "re2-ob-0061",
+    "re2-ob-0062",
+    "re2-ob-0063",
+    "re2-ob-0065",
+    "re2-ob-0066",
+    "re2-ob-0067",
+    "re2-ob-0075",
+    "re2-ob-0077",
+    "re2-ob-0079",
+    "re2-ob-0083",
+    "re2-ob-0086",
+    "re2-ob-0089"
+   ],
+   "ev_ac1_lost_test": {
+    "b2": 2,
+    "b2_cite": 10,
+    "react_checker": 12,
+    "full": 12
+   }
+  },
+  "trace latency p50": {
+   "n": 886,
+   "values_differ": 151,
+   "max_rel_value_diff": 0.9946715492352013,
+   "direction_changed": 25,
+   "changed_by_kind": {
+    "trace_latency": 25
+   },
+   "changed_cases": [
+    "re2-ob-0004",
+    "re2-ob-0007",
+    "re2-ob-0011",
+    "re2-ob-0015",
+    "re2-ob-0016",
+    "re2-ob-0028",
+    "re2-ob-0030",
+    "re2-ob-0037",
+    "re2-ob-0049",
+    "re2-ob-0050",
+    "re2-ob-0052"
+   ],
+   "ev_ac1_lost_test": {
+    "b2": 1,
+    "b2_cite": 2,
+    "react_checker": 3,
+    "full": 4
+   }
+  },
+  "trace latency p95": {
+   "n": 886,
+   "values_differ": 151,
+   "max_rel_value_diff": 93.5067654639176,
+   "direction_changed": 0,
+   "changed_by_kind": {},
+   "changed_cases": [],
+   "ev_ac1_lost_test": {
+    "b2": 0,
+    "b2_cite": 0,
+    "react_checker": 0,
+    "full": 0
+   }
+  },
+  "skip 60 s after the alert": {
+   "n": 886,
+   "values_differ": 882,
+   "max_rel_value_diff": Infinity,
+   "direction_changed": 13,
+   "changed_by_kind": {
+    "metric": 6,
+    "trace_latency": 7
+   },
+   "changed_cases": [
+    "re2-ob-0001",
+    "re2-ob-0007",
+    "re2-ob-0010",
+    "re2-ob-0011",
+    "re2-ob-0044",
+    "re2-ob-0049",
+    "re2-ob-0061"
+   ],
+   "ev_ac1_lost_test": {
+    "b2": 1,
+    "b2_cite": 1,
+    "react_checker": 3,
+    "full": 3
+   }
+  }
+ },
+ "B_threshold": {
+  "0.05": {
+   "direction_test_fails": 0,
+   "by_kind": {},
+   "ev_ac1_lost_test": {
+    "b2": 0,
+    "b2_cite": 0,
+    "react_checker": 0,
+    "full": 0
+   }
+  },
+  "0.10": {
+   "direction_test_fails": 0,
+   "by_kind": {},
+   "ev_ac1_lost_test": {
+    "b2": 0,
+    "b2_cite": 0,
+    "react_checker": 0,
+    "full": 0
+   }
+  },
+  "0.15": {
+   "direction_test_fails": 24,
+   "by_kind": {
+    "metric": 22,
+    "trace_latency": 2
+   },
+   "ev_ac1_lost_test": {
+    "b2": 2,
+    "b2_cite": 3,
+    "react_checker": 3,
+    "full": 5
+   }
+  },
+  "0.20": {
+   "direction_test_fails": 38,
+   "by_kind": {
+    "metric": 36,
+    "trace_latency": 2
+   },
+   "ev_ac1_lost_test": {
+    "b2": 2,
+    "b2_cite": 7,
+    "react_checker": 7,
+    "full": 8
+   }
+  },
+  "0.30": {
+   "direction_test_fails": 66,
+   "by_kind": {
+    "metric": 61,
+    "log": 1,
+    "trace_latency": 4
+   },
+   "ev_ac1_lost_test": {
+    "b2": 2,
+    "b2_cite": 10,
+    "react_checker": 12,
+    "full": 14
+   }
+  }
+ },
+ "C_by_kind": {
+  "b2": {
+   "log": {
+    "citations": 2,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "metric": {
+    "citations": 61,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "trace_errors": {
+    "citations": 1,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "trace_latency": {
+    "citations": 16,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   }
+  },
+  "b2_cite": {
+   "log": {
+    "citations": 5,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "metric": {
+    "citations": 221,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   },
+   "trace_latency": {
+    "citations": 41,
+    "failed": 9,
+    "failed_tests": {
+     "component": 9
+    }
+   }
+  },
+  "react_checker": {
+   "log": {
+    "citations": 3,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "metric": {
+    "citations": 219,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "trace_errors": {
+    "citations": 2,
+    "failed": 1,
+    "failed_tests": {
+     "component": 1
+    }
+   },
+   "trace_latency": {
+    "citations": 43,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   }
+  },
+  "full": {
+   "log": {
+    "citations": 6,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "metric": {
+    "citations": 213,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "trace_errors": {
+    "citations": 2,
+    "failed": 1,
+    "failed_tests": {
+     "component": 1
+    }
+   },
+   "trace_latency": {
+    "citations": 51,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   }
+  },
+  "all": {
+   "log": {
+    "citations": 16,
+    "failed": 0,
+    "failed_tests": {}
+   },
+   "metric": {
+    "citations": 714,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   },
+   "trace_errors": {
+    "citations": 5,
+    "failed": 2,
+    "failed_tests": {
+     "component": 2
+    }
+   },
+   "trace_latency": {
+    "citations": 151,
+    "failed": 15,
+    "failed_tests": {
+     "component": 15
+    }
+   }
+  }
+ },
+ "C_failures": [
+  {
+   "method": "b2_cite",
+   "split": "dev",
+   "case": "re2-ob-0065",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0011",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "cand": "shippingservice",
+   "truth": "checkoutservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0011",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.CheckoutService/PlaceOrder",
+   "cand": "shippingservice",
+   "truth": "checkoutservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2",
+   "split": "test",
+   "case": "re2-ob-0015",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "full",
+   "split": "test",
+   "case": "re2-ob-0015",
+   "where": "attempt 1",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2",
+   "split": "test",
+   "case": "re2-ob-0016",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0016",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0020",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "cand": "currencyservice",
+   "truth": "currencyservice",
+   "item_comp": "frontend",
+   "cited_comp": "frontend",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0020",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.CurrencyService/Convert",
+   "cand": "currencyservice",
+   "truth": "currencyservice",
+   "item_comp": "frontend",
+   "cited_comp": "frontend",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "react_checker",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "attempt 2",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "react_checker",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "attempt 2",
+   "rank": 1,
+   "kind": "trace_errors",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "full",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "attempt 1",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "full",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "attempt 1",
+   "rank": 1,
+   "kind": "trace_errors",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0059",
+   "where": "final",
+   "rank": 1,
+   "kind": "metric",
+   "signal": "checkoutservice_latency",
+   "cand": "shippingservice",
+   "truth": "checkoutservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0059",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.ShippingService/ShipOrder",
+   "cand": "shippingservice",
+   "truth": "checkoutservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0067",
+   "where": "final",
+   "rank": 1,
+   "kind": "metric",
+   "signal": "checkoutservice_latency",
+   "cand": "redis",
+   "truth": "checkoutservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "no edge",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "b2_cite",
+   "split": "test",
+   "case": "re2-ob-0088",
+   "where": "final",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  },
+  {
+   "method": "react_checker",
+   "split": "test",
+   "case": "re2-ob-0088",
+   "where": "attempt 2",
+   "rank": 1,
+   "kind": "trace_latency",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "cand": "emailservice",
+   "truth": "emailservice",
+   "item_comp": "checkoutservice",
+   "cited_comp": "checkoutservice",
+   "relation": "caller",
+   "failed": [
+    "component"
+   ]
+  }
+ ],
+ "D_E_rules": {
+  "original": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 10,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 50,
+    "verified_wrong_top1": 3,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 53,
+    "verified_wrong_top1": 5,
+    "abstained": 2,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "without exists": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 10,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 50,
+    "verified_wrong_top1": 3,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 53,
+    "verified_wrong_top1": 5,
+    "abstained": 2,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "without in_window": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 10,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 50,
+    "verified_wrong_top1": 3,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 53,
+    "verified_wrong_top1": 5,
+    "abstained": 2,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "without component": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 12,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 54,
+    "verified_wrong_top1": 6,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 55,
+    "verified_wrong_top1": 5,
+    "abstained": 0,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "without direction": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 10,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 50,
+    "verified_wrong_top1": 3,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 53,
+    "verified_wrong_top1": 5,
+    "abstained": 2,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "caller accepted": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 12,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 54,
+    "verified_wrong_top1": 5,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 55,
+    "verified_wrong_top1": 5,
+    "abstained": 0,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  },
+  "neighbour accepted": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 12,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 54,
+    "verified_wrong_top1": 5,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 55,
+    "verified_wrong_top1": 5,
+    "abstained": 0,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
+  }
+ },
+ "F_ev_at_3": {
+  "b2": {
+   "n": 60,
+   "ac1": 55,
+   "ev_ac1": 10,
+   "partial_ev_ac1": 12,
+   "ac3": 55,
+   "ev_ac3": 10
+  },
+  "b2_cite": {
+   "n": 60,
+   "ac1": 54,
+   "ev_ac1": 50,
+   "partial_ev_ac1": 54,
+   "ac3": 55,
+   "ev_ac3": 51
+  },
+  "react_checker": {
+   "n": 60,
+   "ac1": 53,
+   "ev_ac1": 53,
+   "partial_ev_ac1": 53,
+   "ac3": 54,
+   "ev_ac3": 54
+  },
+  "full": {
+   "n": 60,
+   "ac1": 56,
+   "ev_ac1": 56,
+   "partial_ev_ac1": 56,
+   "ac3": 56,
+   "ev_ac3": 56
+  }
+ },
+ "G_examples": {
+  "valid": {
+   "method": "full",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "final",
+   "candidate": "emailservice",
+   "truth": "emailservice",
+   "evidence_id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "emailservice",
+   "signal": "emailservice_mem",
+   "window": [
+    1705739814,
+    1705741014
+   ],
+   "before": 43760230.4,
+   "after": 80856651.09333333,
+   "item_direction": "up",
+   "cited_component": "emailservice",
+   "cited_direction": "up",
+   "tests": {
+    "exists": true,
+    "in_window": true,
+    "component": true,
+    "direction": true
+   }
+  },
+  "caller_for_callee": {
+   "method": "react_checker",
+   "split": "test",
+   "case": "re2-ob-0037",
+   "where": "attempt 2",
+   "candidate": "emailservice",
+   "truth": "emailservice",
+   "evidence_id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "checkoutservice",
+   "signal": "hipstershop.EmailService/SendOrderConfirmation",
+   "window": [
+    1705739814,
+    1705741014
+   ],
+   "before": 4.6816,
+   "after": 218.2672000000001,
+   "item_direction": "up",
+   "cited_component": "checkoutservice",
+   "cited_direction": "up",
+   "tests": {
+    "exists": true,
+    "in_window": true,
+    "component": false,
+    "direction": true
+   }
+  }
+ }
+}
