@@ -917,6 +917,36 @@
     "abstained": 0,
     "approximate_replays": 0
    }
+  },
+  "caller accepted with own evidence": {
+   "b2": {
+    "n": 60,
+    "ev_ac1": 12,
+    "verified_wrong_top1": 1,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "b2_cite": {
+    "n": 60,
+    "ev_ac1": 54,
+    "verified_wrong_top1": 5,
+    "abstained": null,
+    "approximate_replays": null
+   },
+   "react_checker": {
+    "n": 60,
+    "ev_ac1": 55,
+    "verified_wrong_top1": 5,
+    "abstained": 0,
+    "approximate_replays": 0
+   },
+   "full": {
+    "n": 60,
+    "ev_ac1": 56,
+    "verified_wrong_top1": 4,
+    "abstained": 0,
+    "approximate_replays": 0
+   }
   }
  },
  "F_ev_at_3": {

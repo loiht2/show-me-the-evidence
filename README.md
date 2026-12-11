@@ -55,6 +55,10 @@ VLLM_API_BASE=http://127.0.0.1:8000/v1 .venv/bin/python scripts/run_method.py --
 # 5. robustness analyses of the checker (after the test runs; no model calls, ~20 min)
 #    -> results/review_analyses.{md,json}
 .venv/bin/python scripts/review_analyses.py
+#    why the call graph adds little -> results/graph_analysis.{md,json} (~2 min)
+.venv/bin/python scripts/graph_analysis.py
+# 6. demo: replay one recorded run and re-check its citations (no model calls, ~5 s)
+.venv/bin/python scripts/demo_replay.py re2-ob-0037 --method full   # add --step to pause between steps
 # tests
 .venv/bin/pytest -q
 ```
@@ -63,7 +67,7 @@ The test split (`splits/test.txt`, sealed by `splits/test.sha256`) stayed closed
 
 ## Layout
 
-`src/evrca/`: `snapshot.py` (replay), `tools.py` (collector), `checker.py`, `scorer.py`, `stats.py`, `graph.py` (call graph from Deployment `*_ADDR` env vars), `agents.py` / `runner.py` (ADK), `baro.py`. `scripts/`: data preparation, runs, scoring, checker labelling, robustness analyses. `runs/`: every incident's report, evidence log, tool trajectory and token usage. `results/`: tables.
+`src/evrca/`: `snapshot.py` (replay), `tools.py` (collector), `checker.py`, `scorer.py`, `stats.py`, `graph.py` (call graph from Deployment `*_ADDR` env vars), `agents.py` / `runner.py` (ADK), `baro.py`. `scripts/`: data preparation, runs, scoring, checker labelling, robustness and graph analyses, demo replay. `runs/`: every incident's report, evidence log, tool trajectory and token usage. `results/`: tables.
 
 ## Licences
 

@@ -70,6 +70,7 @@ Cells: EV-AC@1 / verified but wrong top-1 / abstained (checker methods) / approx
 | without direction | 10/60 / 1 | 50/60 / 3 | 53/60 / 5 / 2 / 0 | 56/60 / 4 / 0 / 0 |
 | caller accepted | 12/60 / 1 | 54/60 / 5 | 55/60 / 5 / 0 / 0 | 56/60 / 4 / 0 / 0 |
 | neighbour accepted | 12/60 / 1 | 54/60 / 5 | 55/60 / 5 / 0 / 0 | 56/60 / 4 / 0 / 0 |
+| caller accepted with own evidence | 12/60 / 1 | 54/60 / 5 | 55/60 / 5 / 0 / 0 | 56/60 / 4 / 0 / 0 |
 
 ## F. EV-AC@3 and partial credit (test, final reports)
 

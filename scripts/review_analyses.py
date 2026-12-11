@@ -11,7 +11,8 @@ B  direction threshold sweep (5% to 30%)
 C  citations and failed tests by evidence kind, and the list of failed citations
 D  EV-AC@1 with one checker test removed
 E  a propagation-aware component test: an item about a direct caller (or any
-   neighbour) of the candidate is accepted when it is cited under its own component
+   neighbour) of the candidate is accepted when it is cited under its own component;
+   in the strictest variant only if the candidate also cites a valid item of its own
 F  EV-AC@3 and a partial-credit EV-AC@1 (at least one valid top-1 citation)
 G  worked examples
 
@@ -258,7 +259,7 @@ class RawCase:
 # ---------------------------------------------------------------- checker rules
 
 POLICIES = ("original", "without exists", "without in_window", "without component", "without direction",
-            "caller accepted", "neighbour accepted")
+            "caller accepted", "neighbour accepted", "caller accepted with own evidence")
 
 
 def passes(c: dict, policy: str, edges: set) -> bool:
@@ -268,11 +269,13 @@ def passes(c: dict, policy: str, edges: set) -> bool:
     if policy.startswith("without "):
         drop = policy.split(" ", 1)[1]
         return all(t[k] for k in TESTS if k != drop)
-    if policy in ("caller accepted", "neighbour accepted"):
+    if policy in ("caller accepted", "neighbour accepted", "caller accepted with own evidence"):
         comp_ok = t["component"]
         if not comp_ok and c["item_comp"] is not None and c["item_comp"] == c["cited_comp"]:
             comp_ok = (c["item_comp"], c["cand"]) in edges or (
                 policy == "neighbour accepted" and (c["cand"], c["item_comp"]) in edges)
+            if policy == "caller accepted with own evidence":
+                comp_ok = comp_ok and c["cand_own_ok"]
         return comp_ok and all(t[k] for k in TESTS if k != "component")
     raise ValueError(policy)
 
@@ -290,6 +293,9 @@ def report_view(report, log, snap) -> dict | None:
             cits.append({"tests": v.tests, "cand": _norm(cand.component),
                          "item_comp": _norm(item.component) if item else None,
                          "cited_comp": _norm(cit.component), "item": item, "cit": cit})
+        own_ok = any(all(c["tests"][k] for k in TESTS) for c in cits)
+        for c in cits:
+            c["cand_own_ok"] = own_ok
         cands.append({"component": _norm(cand.component), "citations": cits})
     return {"candidates": cands}
 
