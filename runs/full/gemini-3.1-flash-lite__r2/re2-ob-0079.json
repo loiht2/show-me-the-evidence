@@ -1,0 +1,27 @@
+{
+ "case_id": "re2-ob-0079",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": null,
+ "report": null,
+ "attempts": [],
+ "evidence": [],
+ "trajectory": [],
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "llm_calls": 0,
+  "tool_calls": 0,
+  "wall_s": 158.47
+ },
+ "error": {
+  "kind": "api",
+  "type": "_ResourceExhaustedError",
+  "message": "\nOn how to mitigate this issue, please refer to:\n\nhttps://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted\n\n\n429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more infor"
+ }
+}

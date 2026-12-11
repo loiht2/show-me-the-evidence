@@ -1,0 +1,734 @@
+{
+ "case_id": "re2-ob-0062",
+ "method": "full",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_version": "graph-v1",
+ "settings": {
+  "max_tool_chars": 6000,
+  "tool_budget": 15
+ },
+ "model_version": "gemini-3.1-flash-lite",
+ "report": {
+  "status": "diagnosed",
+  "candidates": [
+   {
+    "component": "recommendationservice",
+    "fault_type": "unknown",
+    "citations": [
+     {
+      "evidence_id": "E2",
+      "component": "recommendationservice",
+      "signal": "recommendationservice_latency",
+      "direction": "up",
+      "timestamp": 1705400377
+     },
+     {
+      "evidence_id": "E12",
+      "component": "recommendationservice",
+      "signal": "/hipstershop.RecommendationService/ListRecommendations",
+      "direction": "up",
+      "timestamp": 1705400377
+     }
+    ],
+    "rationale": "The recommendationservice shows a significant increase in latency and is receiving a high volume of requests, while its downstream dependency (productcatalogservice) appears stable."
+   }
+  ],
+  "summary": "The recommendationservice is experiencing high latency, which is causing a ripple effect on the frontend. The service is receiving a high volume of requests, leading to the observed performance degradation."
+ },
+ "attempts": [
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "recommendationservice",
+     "fault_type": "unknown",
+     "citations": [],
+     "rationale": "The recommendationservice shows a significant increase in latency and is receiving a high volume of requests, while its downstream dependency (productcatalogservice) appears stable."
+    }
+   ],
+   "summary": "The recommendationservice is experiencing high latency, which is causing a ripple effect on the frontend. The service is receiving a high volume of requests, leading to the observed performance degradation."
+  },
+  {
+   "status": "diagnosed",
+   "candidates": [
+    {
+     "component": "recommendationservice",
+     "fault_type": "unknown",
+     "citations": [
+      {
+       "evidence_id": "E2",
+       "component": "recommendationservice",
+       "signal": "recommendationservice_latency",
+       "direction": "up",
+       "timestamp": 1705400377
+      },
+      {
+       "evidence_id": "E12",
+       "component": "recommendationservice",
+       "signal": "/hipstershop.RecommendationService/ListRecommendations",
+       "direction": "up",
+       "timestamp": 1705400377
+      }
+     ],
+     "rationale": "The recommendationservice shows a significant increase in latency and is receiving a high volume of requests, while its downstream dependency (productcatalogservice) appears stable."
+    }
+   ],
+   "summary": "The recommendationservice is experiencing high latency, which is causing a ripple effect on the frontend. The service is receiving a high volume of requests, leading to the observed performance degradation."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_diskio",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 3451.0907376669534,
+   "after": 4349.518691743572,
+   "direction": "up",
+   "detail": {
+    "score": 36467.948
+   }
+  },
+  {
+   "id": "E2",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_latency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.009569369061259967,
+   "after": 0.43540386965662775,
+   "direction": "up",
+   "detail": {
+    "score": 10797.701
+   }
+  },
+  {
+   "id": "E3",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "paymentservice",
+   "signal": "paymentservice_latency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.006607217185486877,
+   "after": 0.01207285105425819,
+   "direction": "up",
+   "detail": {
+    "score": 58.481
+   }
+  },
+  {
+   "id": "E4",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "frontend",
+   "signal": "frontend_latency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.2135153042168855,
+   "after": 0.6808645557820605,
+   "direction": "up",
+   "detail": {
+    "score": 36.723
+   }
+  },
+  {
+   "id": "E5",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "redis",
+   "signal": "redis_mem",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 3014792.533333333,
+   "after": 3022192.64,
+   "direction": "flat",
+   "detail": {
+    "score": 31.0
+   }
+  },
+  {
+   "id": "E6",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "productcatalogservice",
+   "signal": "productcatalogservice_latency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.004379346839655551,
+   "after": 0.004756391259056235,
+   "direction": "flat",
+   "detail": {
+    "score": 25.031
+   }
+  },
+  {
+   "id": "E7",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "checkoutservice",
+   "signal": "checkoutservice_latency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.24046429120287988,
+   "after": 0.23319588715992468,
+   "direction": "flat",
+   "detail": {
+    "score": 8.528
+   }
+  },
+  {
+   "id": "E8",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_cpu",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.671518480554106,
+   "after": 0.6916473623226309,
+   "direction": "flat",
+   "detail": {
+    "score": 4.301
+   }
+  },
+  {
+   "id": "E9",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "adservice",
+   "signal": "adservice_diskio",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 71700.1445873062,
+   "after": 64643.73151912568,
+   "direction": "flat",
+   "detail": {
+    "score": 3.859
+   }
+  },
+  {
+   "id": "E10",
+   "tool": "scan_metric_anomalies",
+   "kind": "metric",
+   "component": "recommendationservice",
+   "signal": "recommendationservice_cpu",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 2.7137123047880856,
+   "after": 2.91368464349354,
+   "direction": "flat",
+   "detail": {
+    "score": 3.811
+   }
+  },
+  {
+   "id": "E11",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 3.989,
+   "after": 204.1128,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E12",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/hipstershop.RecommendationService/ListRecommendations",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 4.577,
+   "after": 204.7332,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E13",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "recommendationservice",
+   "signal": "/grpc.health.v1.Health/Check",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.06219999999999999,
+   "after": 0.060099999999999994,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E14",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 11.6166,
+   "after": 13.4578,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E15",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "grpc.health.v1.Health/Check",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.01610000000000001,
+   "after": 0.018200000000000015,
+   "direction": "up",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E16",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/GetProduct",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.019,
+   "after": 0.02,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E17",
+   "tool": "get_traces",
+   "kind": "trace_latency",
+   "component": "productcatalogservice",
+   "signal": "hipstershop.ProductCatalogService/ListProducts",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.021,
+   "after": 0.021,
+   "direction": "flat",
+   "detail": {
+    "unit": "p90 ms"
+   }
+  },
+  {
+   "id": "E18",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>PUK<n>V<n>EV<n>', 'OLJCESPC<n>Z', '<n>VCHSJNUP']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E19",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', '<n>VCHSJNUP', 'OLJCESPC<n>Z', '<n>PUK<n>V<n>EV<n>', '<n>E<n>ZMYYFZ']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E20",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E21",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>SIQT<n>TOJO', 'L<n>ECAV<n>KIM', '<n>E<n>ZMYYFZ', '<n>VCHSJNUP', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E22",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>ZYFJ<n>GM<n>N', '<n>E<n>ZMYYFZ', '<n>SIQT<n>TOJO', '<n>VCHSJNUP', 'LS<n>PSXUNUM']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E23",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['L<n>ECAV<n>KIM', '<n>PUK<n>V<n>EV<n>', '<n>YMWWN<n>N<n>O', '<n>VCHSJNUP', 'OLJCESPC<n>Z']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E24",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['L<n>ECAV<n>KIM', '<n>ZYFJ<n>GM<n>N', '<n>YMWWN<n>N<n>O', '<n>SIQT<n>TOJO', 'OLJCESPC<n>Z']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E25",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['LS<n>PSXUNUM', '<n>SIQT<n>TOJO', '<n>E<n>ZMYYFZ', 'OLJCESPC<n>Z', '<n>ZYFJ<n>GM<n>N']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E26",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['OLJCESPC<n>Z', 'LS<n>PSXUNUM', '<n>VCHSJNUP', '<n>YMWWN<n>N<n>O', '<n>PUK<n>V<n>EV<n>']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.0,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E27",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "recommendationservice",
+   "signal": "[Recv ListRecommendations] product_ids=['<n>E<n>ZMYYFZ', '<n>YMWWN<n>N<n>O', '<n>SIQT<n>TOJO', 'LS<n>PSXUNUM', 'L<n>ECAV<n>KIM']",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 0.1,
+   "after": 0.4,
+   "direction": "up",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E28",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "order placed",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 27.5,
+   "after": 26.9,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E29",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "placing order",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 27.5,
+   "after": 26.9,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E30",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "setting currency",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 57.5,
+   "after": 55.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E31",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "Detected Google metadata server: [<n>.<n>], setting ENV_PLATFORM to GCP.",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 84.0,
+   "after": 80.3,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E32",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "ENV_PLATFORM is: gcp",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 84.0,
+   "after": 80.3,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E33",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "env platform is either empty or invalid",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 84.0,
+   "after": 80.3,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E34",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "home",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 84.0,
+   "after": 80.3,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E35",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "adding to cart",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 80.5,
+   "after": 76.2,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E36",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "view user cart",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 164.1,
+   "after": 155.4,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  },
+  {
+   "id": "E37",
+   "tool": "get_logs",
+   "kind": "log",
+   "component": "frontend",
+   "signal": "serving product page",
+   "t_start": 1705399777,
+   "t_end": 1705400977,
+   "before": 370.6,
+   "after": 342.1,
+   "direction": "flat",
+   "detail": {
+    "unit": "lines/min"
+   }
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 3.08,
+   "tool": "scan_metric_anomalies",
+   "args": {
+    "top_k": 10
+   }
+  },
+  {
+   "t": 45.28,
+   "tool": "get_traces",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 54.85,
+   "tool": "get_traces",
+   "args": {
+    "service": "productcatalogservice"
+   }
+  },
+  {
+   "t": 58.11,
+   "tool": "get_neighbors",
+   "args": {
+    "component": "recommendationservice"
+   }
+  },
+  {
+   "t": 64.38,
+   "tool": "get_logs",
+   "args": {
+    "service": "recommendationservice"
+   }
+  },
+  {
+   "t": 77.74,
+   "tool": "get_logs",
+   "args": {
+    "service": "frontend"
+   }
+  },
+  {
+   "t": 84.14,
+   "tool": "set_model_response",
+   "args": {
+    "candidates": [
+     {
+      "component": "recommendationservice",
+      "rationale": "The recommendationservice shows a significant increase in latency and is receiving a high volume of requests, while its downstream dependency (productcatalogservice) appears stable.",
+      "fault_type": "unknown"
+     }
+    ],
+    "status": "diagnosed",
+    "summary": "The recommendationservice is experiencing high latency, which is causing a ripple effect on the frontend. The service is receiving a high volume of requests, leading to the observed performance degradation."
+   }
+  },
+  {
+   "t": 88.57,
+   "tool": "set_model_response",
+   "args": {
+    "summary": "The recommendationservice is experiencing high latency, which is causing a ripple effect on the frontend. The service is receiving a high volume of requests, leading to the observed performance degradation.",
+    "candidates": [
+     {
+      "component": "recommendationservice",
+      "rationale": "The recommendationservice shows a significant increase in latency and is receiving a high volume of requests, while its downstream dependency (productcatalogservice) appears stable.",
+      "citations": [
+       {
+        "direction": "up",
+        "component": "recommendationservice",
+        "evidence_id": "E2",
+        "signal": "recommendationservice_latency",
+        "timestamp": 1705400377
+       },
+       {
+        "evidence_id": "E12",
+        "direction": "up",
+        "component": "recommendationservice",
+        "signal": "/hipstershop.RecommendationService/ListRecommendations",
+        "timestamp": 1705400377
+       }
+      ],
+      "fault_type": "unknown"
+     }
+    ],
+    "status": "diagnosed"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 34002,
+  "output_tokens": 438,
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "wall_s": 88.71
+ },
+ "error": null
+}
